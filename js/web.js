@@ -48,5 +48,6 @@ document.querySelectorAll('[data-copiar]').forEach(function (b) {
   });
 })();
 
-// Hero: rota los ejemplos cada 6 s (si el usuario no pide menos movimiento)
-(function(){var e=document.querySelectorAll(".ilus .ej");if(e.length<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var i=0;setInterval(function(){e[i].classList.remove("activo");i=(i+1)%e.length;e[i].classList.add("activo")},6000)})();
+
+// Hero: carrusel de ejemplos (puntos, barra de tiempo, pausa al pasar el ratón; sin rotación automática si se pide menos movimiento)
+(function(){var r=document.querySelector(".ilus");if(!r)return;var e=r.querySelectorAll(".ej"),d=r.querySelectorAll(".ej-dot"),b=r.querySelector(".ej-barra i"),c=r.querySelector(".ej-cuenta");if(e.length<2)return;var i=0,t=null,quieto=matchMedia("(prefers-reduced-motion: reduce)").matches,pausa=false;function arranca(){clearTimeout(t);if(quieto||pausa)return;if(b){b.classList.remove("corre");void b.offsetWidth;b.classList.add("corre")}t=setTimeout(function(){ir(i+1)},6000)}function ir(n){e[i].classList.remove("activo");d[i].classList.remove("activo");d[i].setAttribute("aria-selected","false");i=(n+e.length)%e.length;e[i].classList.add("activo");d[i].classList.add("activo");d[i].setAttribute("aria-selected","true");if(c)c.textContent=(i+1)+" / "+e.length;arranca()}d.forEach(function(x,k){x.addEventListener("click",function(){ir(k)})});r.addEventListener("mouseenter",function(){pausa=true;clearTimeout(t)});r.addEventListener("mouseleave",function(){pausa=false;arranca()});arranca()})();
