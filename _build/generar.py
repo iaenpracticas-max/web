@@ -82,7 +82,7 @@ def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld
 <footer class="pie"><div class="cont">
 <nav aria-label="Legal y enlaces"><a href="/">Inicio</a><a href="/niveles.html">Niveles</a><a href="/sobre.html">Quiénes somos</a><a href="{D['youtube']}" rel="noopener">YouTube</a><a href="{D['newsletter']}" rel="noopener">Newsletter</a><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav>
 <p class="aviso">{AVISO} Las personas y empresas de los casos son ficticias; las respuestas de la IA son reales y se muestran en una interfaz propia (recreación).</p>
-<p>© {date.today().year} IA en Prácticas · IA para principiantes</p>
+<p>© <span class="anio">{date.today().year}</span> IA en Prácticas · IA para principiantes</p>
 </div></footer>
 <button class="arriba" type="button" aria-label="Volver arriba">{FLECHA}</button>
 <script src="/js/web.js?v={VER}" defer></script>

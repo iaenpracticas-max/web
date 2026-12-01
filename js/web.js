@@ -54,3 +54,6 @@ document.querySelectorAll('[data-copiar]').forEach(function (b) {
 
 // Casos «Muy pronto»: al marcar la casilla, ofrecer la newsletter
 (function(){var m=document.getElementById("avisoModal");if(!m)return;var b=document.getElementById("avisoBtn"),t=document.getElementById("avisoCaso"),base=b.getAttribute("href"),ult=null;function cierra(){m.hidden=true;if(ult)ult.focus()}document.querySelectorAll(".casilla.avisame").forEach(function(x){x.addEventListener("click",function(){ult=x;x.classList.add("marcada");x.setAttribute("aria-pressed","true");t.textContent="caso "+x.dataset.caso+" ("+x.dataset.titulo+")";b.href=base+(base.indexOf("?")<0?"?":"&")+"utm_source=web&utm_medium=casilla&utm_campaign=caso-"+x.dataset.caso;m.hidden=false;b.focus()})});m.addEventListener("click",function(ev){if(ev.target===m||ev.target.closest(".aviso-cerrar,.aviso-no"))cierra()});document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!m.hidden)cierra()})})();
+
+// Pie: año siempre al día
+document.querySelectorAll('.anio').forEach(function(x){x.textContent=new Date().getFullYear()});
