@@ -133,7 +133,7 @@ def bloque_niveles():
     s = '<div class="niveles">'
     for n in D["niveles"]:
         s += f'<div class="nivel n{n["n"]}" id="nivel-{n["n"]}">{semaforo(n["n"])}<div class="num">NIVEL {n["n"]} · CASOS {n["casos"]}</div><h3>{e(n["nombre"])}</h3><p class="muted" style="margin:0">{e(n["desc"])}</p><ol start="{(n["n"] - 1) * 10 + 1}">{lista_nivel(n["n"])}</ol></div>'
-    s += f'<div class="nivel trompos" id="iniciados">{ROMBO}<div class="num">NIVEL TROMPOS · PRÓXIMAMENTE</div><h3>Para iniciados</h3><p class="muted">Automatismos completos para quien ya pilota: conectores, recetas guardadas, herramientas extra. Llega en julio de 2027.</p><p class="nota" style="font-size:1.4rem">¿sin L? sube</p></div></div>'
+    s += f'<div class="nivel trompos" id="iniciados">{ROMBO}<div class="num">NIVEL TROMPOS · PRÓXIMAMENTE</div><h3>Para iniciados</h3><p class="muted">Automatismos completos para quien ya pilota: conectores, recetas guardadas, herramientas extra. Llegará en los próximos meses.</p><p class="nota" style="font-size:1.4rem">¿sin L? sube</p></div></div>'
     return s
 
 NEWS = f"""<section><div class="cont"><div class="news">{ICO['regalo_b']}
