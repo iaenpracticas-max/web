@@ -32,6 +32,23 @@ ICO = {
  "regalo_b": f'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="40" width="68" height="48" rx="6" fill="#fff" {SW}/><rect x="10" y="28" width="80" height="16" rx="5" fill="#fff" {SW}/><path d="M50 28 V88" stroke="#1F8A4C" stroke-width="10"/><path d="M50 28 Q34 8 26 20 Q22 30 50 28 Q66 8 74 20 Q78 30 50 28" fill="#5FD08E" {SW}/></svg>',
 }
 LOGO = '<img src="/img/logo.svg" width="128" height="100" alt="">'
+CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#1F8A4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+FLECHA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M5.5 12 12 5.5 18.5 12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+CARRETERA = '<div class="carretera" aria-hidden="true"></div>'
+
+def semaforo(n):
+    """Semáforo propio (SVG): nivel 1 verde, 2 ámbar, 3 rojo."""
+    luces = [("#C93C3C", n == 3), ("#FFC531", n == 2), ("#1F8A4C", n == 1)]
+    nombre = {1: "verde", 2: "ámbar", 3: "rojo"}[n]
+    s = f'<svg class="senal" viewBox="0 0 40 92" role="img" aria-label="Semáforo en {nombre}"><rect x="3" y="3" width="34" height="86" rx="10" fill="#16202A"/>'
+    for i, (col, on) in enumerate(luces):
+        s += f'<circle cx="20" cy="{18 + i * 28}" r="10" fill="{col if on else "#4A5560"}"' + (' stroke="#fff" stroke-width="2"' if on else ' opacity=".55"') + '/>'
+    return s + "</svg>"
+
+ROMBO = ('<svg class="senal" viewBox="0 0 60 60" role="img" aria-label="Señal de precaución: nivel para iniciados">'
+         '<path d="M30 3 57 30 30 57 3 30Z" fill="#FFC531" stroke="#16202A" stroke-width="4" stroke-linejoin="round"/>'
+         '<path d="M30 17v17" stroke="#16202A" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="42" r="3.2" fill="#16202A"/></svg>')
+
 
 # ---------------- plantilla común ----------------
 def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld=None, tipo="website", indexar=True):
@@ -52,12 +69,13 @@ def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat:wght@700&family=Inter:wght@400;600&display=swap">
 <link rel="stylesheet" href="/css/estilo.css">{ld}
+<script>document.documentElement.className+=' js'</script>
 </head><body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cab"><div class="cont">
 <a class="marca" href="/" aria-label="IA en Prácticas, inicio">{LOGO}<span>IA en Prácticas</span></a>
-<nav class="nav" aria-label="Principal"><a href="/niveles.html">Niveles</a><a class="oculto-movil" href="/#casos">Casos</a><a class="oculto-movil" href="/sobre.html">Quiénes somos</a>
-<a class="btn btn-s btn-peq" href="{D['newsletter']}" rel="noopener">Newsletter</a></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+<nav class="nav" id="menu" aria-label="Principal">{menu(ruta)}<a class="btn btn-s btn-peq" href="{D['newsletter']}" rel="noopener">Newsletter</a></nav>
 </div></header>
 <main id="contenido">{cuerpo}</main>
 <footer class="pie"><div class="cont">
@@ -65,8 +83,15 @@ def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld
 <p class="aviso">{AVISO} Las personas y empresas de los casos son ficticias; las respuestas de la IA son reales y se muestran en una interfaz propia (recreación).</p>
 <p>© {date.today().year} IA en Prácticas · IA para principiantes</p>
 </div></footer>
+<button class="arriba" type="button" aria-label="Volver arriba">{FLECHA}</button>
 <script src="/js/web.js" defer></script>
 </body></html>"""
+
+def menu(ruta):
+    """Enlaces del menú con el activo marcado (aria-current)."""
+    activo = "casos" if ruta.startswith("/casos/") else {"/": "inicio", "/niveles.html": "niveles", "/sobre.html": "sobre"}.get(ruta, "")
+    items = [("inicio", "/", "Inicio"), ("niveles", "/niveles.html", "Niveles"), ("casos", "/#casos", "Casos"), ("sobre", "/sobre.html", "Quiénes somos")]
+    return "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == activo else ""}>{txt}</a>' for k, h, txt in items)
 
 def video(vid, miniatura, titulo, dur="", ancho=1280):
     pend = not vid or vid == "PENDIENTE"
@@ -87,11 +112,13 @@ def chips(c):
     if c.get("duracion"): s += f'<span class="chip">{e(c["duracion"])} min</span>'
     return s
 
-def tarjeta(c):
+def tarjeta(c, extra=""):
     if c["estado"] == "publicable":
         img = f'<img src="/img/{c["miniatura"]}-640.webp" width="640" height="360" alt="Miniatura: {e(c["titulo"])}" loading="lazy" decoding="async">'
-        return f'<a class="tarjeta" href="{url_caso(c)}">{img}<div class="cuerpo"><div class="chips">{chips(c)}</div><h3>{e(c["titulo"])}</h3><p class="muted" style="margin:0">{e(c["aprende"])}</p></div></a>'
-    return f'<div class="tarjeta pronto"><div class="ph">Caso {c["n"]} · muy pronto</div><div class="cuerpo"><div class="chips">{chips(c)}</div><h3>{e(c["titulo"])}</h3><p class="muted" style="margin:0">{e(c["gag"])}</p></div></div>'
+        cab = f'<div class="examen"><span>Caso {c["n"]}</span><span class="ok">{CHECK}Disponible</span></div>'
+        return f'<a class="tarjeta" href="{url_caso(c)}">{cab}{img}<div class="cuerpo"><div class="chips">{chips(c)}</div><h3>{e(c["titulo"])}</h3><p class="muted" style="margin:0">{e(c["aprende"])}</p></div></a>'
+    cab = f'<div class="examen"><span>Caso {c["n"]}</span><span class="casilla">Muy pronto</span></div>'
+    return f'<div class="tarjeta pronto{(" " + extra) if extra else ""}">{cab}<div class="ph">En preparación</div><div class="cuerpo"><div class="chips">{chips(c)}</div><h3>{e(c["titulo"])}</h3><p class="muted" style="margin:0">{e(c["gag"])}</p></div></div>'
 
 def lista_nivel(n):
     out = []
@@ -104,8 +131,8 @@ def lista_nivel(n):
 def bloque_niveles():
     s = '<div class="niveles">'
     for n in D["niveles"]:
-        s += f'<div class="nivel" id="nivel-{n["n"]}"><div class="num">NIVEL {n["n"]} · CASOS {n["casos"]}</div><h3>{e(n["nombre"])}</h3><p class="muted" style="margin:0">{e(n["desc"])}</p><ol start="{(n["n"] - 1) * 10 + 1}">{lista_nivel(n["n"])}</ol></div>'
-    s += '<div class="nivel trompos" id="iniciados"><div class="num">NIVEL TROMPOS · PRÓXIMAMENTE</div><h3>Para iniciados</h3><p class="muted">Automatismos completos para quien ya pilota: conectores, recetas guardadas, herramientas extra. Llega en julio de 2027.</p><p class="nota" style="font-size:1.4rem">¿sin L? sube</p></div></div>'
+        s += f'<div class="nivel n{n["n"]}" id="nivel-{n["n"]}">{semaforo(n["n"])}<div class="num">NIVEL {n["n"]} · CASOS {n["casos"]}</div><h3>{e(n["nombre"])}</h3><p class="muted" style="margin:0">{e(n["desc"])}</p><ol start="{(n["n"] - 1) * 10 + 1}">{lista_nivel(n["n"])}</ol></div>'
+    s += f'<div class="nivel trompos" id="iniciados">{ROMBO}<div class="num">NIVEL TROMPOS · PRÓXIMAMENTE</div><h3>Para iniciados</h3><p class="muted">Automatismos completos para quien ya pilota: conectores, recetas guardadas, herramientas extra. Llega en julio de 2027.</p><p class="nota" style="font-size:1.4rem">¿sin L? sube</p></div></div>'
     return s
 
 NEWS = f"""<section><div class="cont"><div class="news">{ICO['regalo_b']}
@@ -129,8 +156,9 @@ def portada():
 <div><h2>Esto es IA en Prácticas</h2><p>Un canal para quien quiere usar la IA en el trabajo y en casa sin hacerse un máster. Los casos van de menos a más: empiezas con la L puesta y, si ya te manejas, saltas al nivel que te interese.</p>
 <p class="muted">Vídeo de presentación · {e(pres['duracion'])} min</p></div></div></section>"""
     niveles = f'<section id="niveles"><div class="cont"><div class="cab-sec"><h2>Elige tu nivel</h2><p class="muted">Treinta casos ordenados de más fácil a menos fácil. Mitad trabajo, mitad casa. ¿Ya te manejas? Sáltate dos o tres y ve a lo gordo.</p></div>{bloque_niveles()}</div></section>'
-    proximos = [c for c in D["casos"] if c["estado"] != "publicable"][:5]
-    casos = f'<section id="casos" class="sec-alt"><div class="cont"><div class="cab-sec"><h2>Casos</h2><p class="muted">Cada vídeo, un caso. Corto, al grano y con la plantilla para que lo hagas tú.</p></div><div class="rejilla">{"".join(tarjeta(c) for c in publicables + proximos)}</div></div></section>'
+    proximos = [c for c in D["casos"] if c["estado"] != "publicable"][:7]
+    tarjetas = "".join(tarjeta(c) for c in publicables) + "".join(tarjeta(c, "solo-ancho" if i >= 5 else "") for i, c in enumerate(proximos))
+    casos = f'<section id="casos" class="sec-alt"><div class="cont"><div class="cab-sec"><h2>Casos</h2><p class="muted">Cada vídeo, un caso. Corto, al grano y con la plantilla para que lo hagas tú.</p></div><div class="rejilla">{tarjetas}</div></div></section>'
     como = f"""<section><div class="cont"><div class="cab-sec"><h2>Cómo son los vídeos</h2></div><div class="puntos">
 <div class="punto">{ICO['caso']}<h3>Un caso, menos de 10 minutos</h3><p>Una tarea de verdad, de principio a fin. Sin teoría que no vayas a usar.</p></div>
 <div class="punto">{ICO['real']}<h3>Personajes inventados, respuesta real</h3><p>Marta y su empresa de tornillos no existen. Lo que contesta la IA, sí: se genera de verdad y no se maquilla.</p></div>
@@ -143,7 +171,7 @@ def portada():
            "sameAs": [D["youtube"], "https://iaenpracticas.beehiiv.com"]}]
     escribe("index.html", pagina("/", "IA en Prácticas · IA para principiantes, sin saber nada de tecnología",
                                  "Aprende a usar la inteligencia artificial en tu día a día, en el trabajo y en casa, con casos prácticos cortos y plantillas gratis. Para principiantes.",
-                                 hero + vid + niveles + casos + como + NEWS, jsonld=ld))
+                                 hero + vid + CARRETERA + niveles + casos + CARRETERA + como + NEWS, jsonld=ld))
 
 # ---------------- página de caso ----------------
 def transcripcion(c):
@@ -170,7 +198,7 @@ def pag_caso(c):
 <div class="caja"><h3>Tu plantilla</h3><div class="prompt" id="prompt-plantilla">{plantilla}</div><button class="btn btn-s btn-peq copiar" type="button" data-copiar="prompt-plantilla" hidden>Copiar la plantilla</button></div>
 {f'''<div class="caja"><h3>Descargable gratis</h3><p>«{e(c['descargable']['titulo'])}»: la guía con la plantilla, ejemplos y qué revisar antes de enviar.</p><a class="btn btn-p btn-peq" href="/{c['descargable']['pdf']}" download>Descargar PDF</a></div>''' if c.get('descargable') else ''}
 <div class="caja"><h3>¿Te ha servido?</h3><p>Cada semana, un caso nuevo en tu correo.</p><a class="btn btn-s btn-peq" href="{D['newsletter']}" rel="noopener">Apúntate</a></div>
-</aside></div></div>{NEWS}"""
+</aside></div></div>{CARRETERA}{NEWS}"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITIO + "/"},
               {"@type": "ListItem", "position": 2, "name": f"Nivel {c['nivel']}", "item": SITIO + f"/niveles.html#nivel-{c['nivel']}"},

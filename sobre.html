@@ -12,12 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat:wght@700&family=Inter:wght@400;600&display=swap">
 <link rel="stylesheet" href="/css/estilo.css">
+<script>document.documentElement.className+=' js'</script>
 </head><body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cab"><div class="cont">
 <a class="marca" href="/" aria-label="IA en Prácticas, inicio"><img src="/img/logo.svg" width="128" height="100" alt=""><span>IA en Prácticas</span></a>
-<nav class="nav" aria-label="Principal"><a href="/niveles.html">Niveles</a><a class="oculto-movil" href="/#casos">Casos</a><a class="oculto-movil" href="/sobre.html">Quiénes somos</a>
-<a class="btn btn-s btn-peq" href="https://iaenpracticas.beehiiv.com/subscribe" rel="noopener">Newsletter</a></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+<nav class="nav" id="menu" aria-label="Principal"><a href="/">Inicio</a><a href="/niveles.html">Niveles</a><a href="/#casos">Casos</a><a href="/sobre.html" aria-current="page">Quiénes somos</a><a class="btn btn-s btn-peq" href="https://iaenpracticas.beehiiv.com/subscribe" rel="noopener">Newsletter</a></nav>
 </div></header>
 <main id="contenido"><div class="cont legal"><h1>Quiénes somos</h1>
 <p>IA en Prácticas es un canal de YouTube, una newsletter y una pequeña colección de plantillas para aprender a usar la inteligencia artificial <b>en el día a día</b>: en el trabajo y en casa, sin saber nada de tecnología.</p>
@@ -30,5 +31,6 @@
 <p class="aviso">Canal independiente, sin relación con Anthropic. Claude es una marca de Anthropic, PBC. Las demás marcas pertenecen a sus titulares. Las personas y empresas de los casos son ficticias; las respuestas de la IA son reales y se muestran en una interfaz propia (recreación).</p>
 <p>© 2026 IA en Prácticas · IA para principiantes</p>
 </div></footer>
+<button class="arriba" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M5.5 12 12 5.5 18.5 12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="/js/web.js" defer></script>
 </body></html>

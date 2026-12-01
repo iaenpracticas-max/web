@@ -21,3 +21,29 @@ document.querySelectorAll('[data-copiar]').forEach(function (b) {
     navigator.clipboard.writeText(t).then(function () { var o = b.textContent; b.textContent = '¡Copiado!'; setTimeout(function () { b.textContent = o; }, 1600); });
   });
 });
+// 3) Menú hamburguesa (móvil). Sin JS, el menú se ve siempre (la clase .js se pone en <head>).
+(function () {
+  var b = document.querySelector('.menu-btn'), m = document.getElementById('menu');
+  if (!b || !m) return;
+  function cierra() { m.classList.remove('abierto'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Abrir menú'); }
+  b.addEventListener('click', function () {
+    var abre = !m.classList.contains('abierto');
+    m.classList.toggle('abierto', abre);
+    b.setAttribute('aria-expanded', abre ? 'true' : 'false');
+    b.setAttribute('aria-label', abre ? 'Cerrar menú' : 'Abrir menú');
+  });
+  m.addEventListener('click', function (e) { if (e.target.closest('a')) cierra(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.classList.contains('abierto')) { cierra(); b.focus(); } });
+})();
+// 4) Botón «Volver arriba»: aparece al bajar más de 600 px; scroll suave salvo prefers-reduced-motion.
+(function () {
+  var b = document.querySelector('.arriba');
+  if (!b) return;
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function mira() { b.classList.toggle('visible', window.scrollY > 600); }
+  window.addEventListener('scroll', mira, { passive: true }); mira();
+  b.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: quieto.matches ? 'auto' : 'smooth' });
+    var s = document.querySelector('.marca'); if (s) s.focus({ preventScroll: true });
+  });
+})();
