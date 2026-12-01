@@ -47,3 +47,6 @@ document.querySelectorAll('[data-copiar]').forEach(function (b) {
     var s = document.querySelector('.marca'); if (s) s.focus({ preventScroll: true });
   });
 })();
+
+// Hero: rota los ejemplos cada 6 s (si el usuario no pide menos movimiento)
+(function(){var e=document.querySelectorAll(".ilus .ej");if(e.length<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var i=0;setInterval(function(){e[i].classList.remove("activo");i=(i+1)%e.length;e[i].classList.add("activo")},6000)})();

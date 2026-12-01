@@ -205,3 +205,4 @@ summary{cursor:pointer;font-weight:600}
 
 /* Respuesta de ejemplo en la ilustración del hero */
 .ilus .hecho{font:600 .95rem/1.35 Inter,system-ui,sans-serif;color:#16202A;background:#EAF6EE;border-left:3px solid #1F8A4C;border-radius:6px;padding:.3rem .6rem;margin:.3rem 0}
+.ilus .ej{display:none}.ilus .ej.activo{display:block;animation:ejin .45s ease}@keyframes ejin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.ilus .ej.activo{animation:none}}

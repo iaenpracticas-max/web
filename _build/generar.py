@@ -13,6 +13,7 @@ D = json.loads((WEB / "casos.json").read_text(encoding="utf-8"))
 SITIO = D["sitio"].rstrip("/")
 HOY = date.today().isoformat()
 e = lambda s: html.escape(str(s or ""), quote=True)
+VER = __import__("time").strftime("%Y%m%d%H%M")
 AVISO = "Canal independiente, sin relación con Anthropic. Claude es una marca de Anthropic, PBC. Las demás marcas pertenecen a sus titulares."
 TITULAR = "Sabina Escola Ruiz"
 PEND = lambda t: f'<span class="pendiente">[PENDIENTE: {e(t)}]</span>'
@@ -68,7 +69,7 @@ def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat:wght@700&family=Inter:wght@400;600&display=swap">
-<link rel="stylesheet" href="/css/estilo.css">{ld}
+<link rel="stylesheet" href="/css/estilo.css?v={VER}">{ld}
 <script>document.documentElement.className+=' js'</script>
 </head><body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -84,7 +85,7 @@ def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld
 <p>© {date.today().year} IA en Prácticas · IA para principiantes</p>
 </div></footer>
 <button class="arriba" type="button" aria-label="Volver arriba">{FLECHA}</button>
-<script src="/js/web.js" defer></script>
+<script src="/js/web.js?v={VER}" defer></script>
 </body></html>"""
 
 def menu(ruta):
@@ -149,7 +150,7 @@ def portada():
 <p class="lead">Casos reales del trabajo y de casa, resueltos con inteligencia artificial paso a paso. Si sabes escribir un mensaje, vas sobrado.</p>
 <div class="ctas"><a class="btn btn-p" href="{url_caso(c1) if c1 else '#casos'}">{ICO['play'].replace('fill="#fff"', 'fill="#fff" width="18"')} Ver el primer caso</a>
 <a class="btn btn-s" href="{D['newsletter']}" rel="noopener">Apúntate y llévate los 10 prompts</a></div></div>
-<div class="ilus" aria-hidden="true"><div class="chat"><div class="u">Te pego mis notas de la reunión: sácame el acta y quién hace qué.</div><div class="r"><div class="av">IA</div><div style="flex:1"><div class="hecho">✓ Acta en 5 puntos</div><div class="hecho">✓ 4 tareas con responsable y fecha</div><div class="hecho">✓ Correo para el equipo, listo</div></div></div></div>
+<div class="ilus" aria-hidden="true"><div class="chat"><div class="ej activo"><div class="u">Mira mi correo y mi calendario y prepárame la semana.</div><div class="r"><div class="av">IA</div><div style="flex:1"><div class="hecho">✓ 3 reuniones recolocadas, sin choques</div><div class="hecho">✓ 5 correos urgentes, con respuesta en borrador</div><div class="hecho">✓ Plan día a día, con huecos para ti</div></div></div></div><div class="ej"><div class="u">Tengo 200 respuestas de la encuesta de clientes: ¿qué nos dicen y cómo se lo cuento al jefe?</div><div class="r"><div class="av">IA</div><div style="flex:1"><div class="hecho">✓ Las 3 quejas que más se repiten</div><div class="hecho">✓ Tabla y gráficos en Excel</div><div class="hecho">✓ Presentación de 8 diapositivas, lista</div></div></div></div><div class="ej"><div class="u">Organiza el cumpleaños de Lucía: 15 niños, sábado por la tarde, 150 € como mucho.</div><div class="r"><div class="av">IA</div><div style="flex:1"><div class="hecho">✓ Invitación lista para el grupo de padres</div><div class="hecho">✓ Lista de compra con precios: 138 €</div><div class="hecho">✓ Horario de juegos, de 17:00 a 19:30</div></div></div></div></div>
 <img class="placa" src="/img/logo.svg" width="128" height="100" alt=""><span class="nota">con la L puesta</span></div>
 </div></section>"""
     vid = f"""<section class="sec-alt"><div class="cont duo"><div>{video(pres['youtube_id'], pres['miniatura'], pres['titulo'], pres['duracion'])}</div>
