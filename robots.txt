@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_build/
+Disallow: /_capturas/
+
+Sitemap: https://iaenpracticas.com/sitemap.xml
