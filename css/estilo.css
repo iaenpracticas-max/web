@@ -202,3 +202,6 @@ summary{cursor:pointer;font-weight:600}
 .video button{place-items:end start;padding:clamp(12px,3.5%,28px)}
 .video .play{width:72px;height:72px}
 @media (max-width:639px){.video .play{width:46px;height:46px;border-width:2px;box-shadow:3px 3px 0 var(--tinta)}.video .play svg{width:20px;margin-left:3px}.video button{padding:8px}}
+
+/* Respuesta de ejemplo en la ilustración del hero */
+.ilus .hecho{font:600 .95rem/1.35 Inter,system-ui,sans-serif;color:#16202A;background:#EAF6EE;border-left:3px solid #1F8A4C;border-radius:6px;padding:.3rem .6rem;margin:.3rem 0}

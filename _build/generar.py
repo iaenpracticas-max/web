@@ -149,7 +149,7 @@ def portada():
 <p class="lead">Casos reales del trabajo y de casa, resueltos con inteligencia artificial paso a paso. Si sabes escribir un mensaje, vas sobrado.</p>
 <div class="ctas"><a class="btn btn-p" href="{url_caso(c1) if c1 else '#casos'}">{ICO['play'].replace('fill="#fff"', 'fill="#fff" width="18"')} Ver el primer caso</a>
 <a class="btn btn-s" href="{D['newsletter']}" rel="noopener">Apúntate y llévate los 10 prompts</a></div></div>
-<div class="ilus" aria-hidden="true"><div class="chat"><div class="u">¿Qué hago de cena con lo que tengo?</div><div class="r"><div class="av">IA</div><div style="flex:1"><div class="lin" style="width:92%"></div><div class="lin" style="width:80%"></div><div class="lin" style="width:64%"></div></div></div></div>
+<div class="ilus" aria-hidden="true"><div class="chat"><div class="u">Te pego mis notas de la reunión: sácame el acta y quién hace qué.</div><div class="r"><div class="av">IA</div><div style="flex:1"><div class="hecho">✓ Acta en 5 puntos</div><div class="hecho">✓ 4 tareas con responsable y fecha</div><div class="hecho">✓ Correo para el equipo, listo</div></div></div></div>
 <img class="placa" src="/img/logo.svg" width="128" height="100" alt=""><span class="nota">con la L puesta</span></div>
 </div></section>"""
     vid = f"""<section class="sec-alt"><div class="cont duo"><div>{video(pres['youtube_id'], pres['miniatura'], pres['titulo'], pres['duracion'])}</div>
