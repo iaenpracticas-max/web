@@ -113,3 +113,8 @@ summary{cursor:pointer;font-weight:600}
 .pie nav{display:flex;flex-wrap:wrap;gap:8px 18px}.pie nav a{color:var(--tx2)}
 .aviso{border:1px solid var(--bd);border-radius:12px;padding:12px 16px;background:var(--card)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* retoques tras revisar capturas */
+.btn svg{width:20px;height:20px;flex:none}
+.ilus .placa{left:auto;right:-14px;bottom:-44px;width:104px;transform:rotate(8deg)}
+.video .sello{left:auto;top:auto;right:14px;bottom:14px;transform:rotate(-3deg);font-size:1.15rem;padding:8px 16px}
+@media (max-width:639px){.tarjeta.pronto .ph{aspect-ratio:auto;padding:14px;font-size:1rem}}
