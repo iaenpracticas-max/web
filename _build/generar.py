@@ -86,7 +86,7 @@ def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld
 </div></footer>
 <button class="arriba" type="button" aria-label="Volver arriba">{FLECHA}</button>
 <script src="/js/web.js?v={VER}" defer></script>
-</body></html>"""
+<div class="aviso-modal" id="avisoModal" role="dialog" aria-modal="true" aria-labelledby="avisoTit" hidden><div class="aviso-caja"><button type="button" class="aviso-cerrar" aria-label="Cerrar">×</button><div class="aviso-placa" aria-hidden="true">L</div><h3 id="avisoTit">¡Apuntado en tu cuaderno de prácticas!</h3><p>El <strong id="avisoCaso">caso</strong> está en preparación. ¿Te avisamos cuando salga?</p><p class="muted">Un correo por semana con el caso nuevo y un prompt para copiar. Y de regalo, «Los 10 prompts de supervivencia».</p><a class="btn btn-p" id="avisoBtn" href="{D['newsletter']}" target="_blank" rel="noopener">Sí, avisadme</a> <button type="button" class="btn btn-s aviso-no">Ahora no</button></div></div></body></html>"""
 
 def menu(ruta):
     """Enlaces del menú con el activo marcado (aria-current)."""
@@ -118,7 +118,7 @@ def tarjeta(c, extra=""):
         img = f'<img src="/img/{c["miniatura"]}-640.webp" width="640" height="360" alt="Miniatura: {e(c["titulo"])}" loading="lazy" decoding="async">'
         cab = f'<div class="examen"><span>Caso {c["n"]}</span><span class="ok">{CHECK}Disponible</span></div>'
         return f'<a class="tarjeta" href="{url_caso(c)}">{cab}{img}<div class="cuerpo"><div class="chips">{chips(c)}</div><h3>{e(c["titulo"])}</h3><p class="muted" style="margin:0">{e(c["aprende"])}</p></div></a>'
-    cab = f'<div class="examen"><span>Caso {c["n"]}</span><span class="casilla">Muy pronto</span></div>'
+    cab = f'<div class="examen"><span>Caso {c["n"]}</span><button type="button" class="casilla avisame" data-caso="{c["n"]}" data-titulo="{e(c["titulo"])}" aria-pressed="false" aria-label="Avísame cuando salga el caso {c["n"]}">Muy pronto</button></div>'
     return f'<div class="tarjeta pronto{(" " + extra) if extra else ""}">{cab}<div class="ph">En preparación</div><div class="cuerpo"><div class="chips">{chips(c)}</div><h3>{e(c["titulo"])}</h3><p class="muted" style="margin:0">{e(c["gag"])}</p></div></div>'
 
 def lista_nivel(n):
