@@ -231,7 +231,7 @@ def simples():
 <h2>Independencia</h2><p>{AVISO}</p><p>La locución de los vídeos es sintética (voces generadas por ordenador) y así se indica en YouTube.</p>""")
     simple("/aviso-legal.html", "aviso-legal.html", "Aviso legal · IA en Prácticas", "Aviso legal del sitio web iaenpracticas.com.", "Aviso legal", f"""
 <p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa:</p>
-<h2>Titular</h2><p>Titular del sitio: <b>{TITULAR}</b>.<br>NIF: {PEND('NIF')}<br>Domicilio: {PEND('domicilio')}<br>Correo de contacto: {PEND('correo de contacto')}</p>
+<h2>Titular</h2><p>Titular del sitio: <b>{TITULAR}</b>.<br>NIF: {PEND('NIF')}<br>Domicilio: {PEND('domicilio')}<br>Correo de contacto: <a href="mailto:iaenpracticas@gmail.com">iaenpracticas@gmail.com</a></p>
 <h2>Objeto</h2><p>Este sitio ofrece contenidos divulgativos y plantillas gratuitas sobre el uso de herramientas de inteligencia artificial en tareas cotidianas.</p>
 <h2>Propiedad intelectual</h2><p>Los textos, gráficos, logotipos, plantillas y vídeos propios de IA en Prácticas pertenecen a su titular. Puedes usar las plantillas para tu uso personal o profesional; no está permitido redistribuirlas como propias ni venderlas.</p>
 <h2>Marcas de terceros</h2><p>{AVISO} Las menciones a productos de terceros son descriptivas.</p>
@@ -239,10 +239,10 @@ def simples():
 <h2>Enlaces</h2><p>El sitio enlaza a YouTube y a beehiiv. No somos responsables de sus contenidos ni de sus políticas.</p>""")
     simple("/privacidad.html", "privacidad.html", "Política de privacidad · IA en Prácticas", "Cómo tratamos tus datos en iaenpracticas.com (RGPD).", "Política de privacidad", f"""
 <p>Esta web es informativa y no recoge datos personales por sí misma: no tiene formularios propios, no usa cookies propias ni herramientas de analítica.</p>
-<h2>Responsable</h2><p><b>{TITULAR}</b> · NIF {PEND('NIF')} · {PEND('domicilio')} · contacto: {PEND('correo de contacto')}.</p>
+<h2>Responsable</h2><p><b>{TITULAR}</b> · NIF {PEND('NIF')} · {PEND('domicilio')} · contacto: <a href="mailto:iaenpracticas@gmail.com">iaenpracticas@gmail.com</a>.</p>
 <h2>Newsletter</h2><p>La suscripción se hace en <a href="{D['newsletter']}" rel="noopener">beehiiv</a>, que actúa como encargado del tratamiento. Al suscribirte, beehiiv trata tu correo electrónico para enviarte la newsletter. Base jurídica: tu consentimiento (art. 6.1.a RGPD), que puedes retirar en cualquier momento con el enlace «darse de baja» de cada correo. Los datos se conservan mientras sigas suscrito. beehiiv puede tratar datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD; consulta su política de privacidad.</p>
 <h2>Vídeos de YouTube</h2><p>Los vídeos se muestran con el modo de privacidad mejorada (youtube-nocookie.com) y <b>solo se cargan si pulsas el botón de reproducir</b>. Hasta entonces, YouTube no recibe ningún dato de tu visita. Al reproducirlos, se aplica la política de privacidad de Google.</p>
-<h2>Tus derechos</h2><p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {PEND('correo de contacto')}. Si crees que no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+<h2>Tus derechos</h2><p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href="mailto:iaenpracticas@gmail.com">iaenpracticas@gmail.com</a>. Si crees que no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
 <p class="muted">Última actualización: {HOY}.</p>""")
     simple("/cookies.html", "cookies.html", "Política de cookies · IA en Prácticas", "Esta web no usa cookies propias. Te explicamos cómo funcionan los vídeos incrustados.", "Política de cookies", """
 <p><b>Esta web no instala cookies propias</b> ni usa herramientas de analítica o publicidad.</p>
