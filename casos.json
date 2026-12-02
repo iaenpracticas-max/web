@@ -88,15 +88,38 @@
    "personaje": "Luis tiene medio calabacín, tres huevos y un yogur de fecha dudosa.",
    "aprende": "Dar ingredientes, tiempo y restricciones para obtener opciones útiles.",
    "gag": "La nevera de Luis tiene eco.",
-   "estado": "proximamente",
-   "youtube_id": "",
-   "miniatura": "",
-   "duracion": "",
-   "resumen": "",
-   "prompt": "",
-   "plantilla": "",
-   "descargable": "",
-   "fecha": ""
+   "estado": "publicable",
+   "youtube_id": "d3EkxnG1soU",
+   "miniatura": "caso2",
+   "duracion": "3:15",
+   "resumen": "Luis (ficticio) abre la nevera: medio calabacín, tres huevos, un yogur de fecha dudosa y media cebolla. Le contamos a una IA (en este caso, Claude) lo que tiene, el tiempo y sus manías, y le pedimos tres ideas de cena, de la más fácil a la más elaborada. Después revisamos ingredientes, tiempos y alergias, y le pedimos un cambio.",
+   "prompt": "Tengo en la nevera medio calabacín, tres huevos, un yogur natural que caduca hoy y media cebolla. En la despensa hay aceite, sal, pimienta, pan de ayer y un poco de arroz. Tengo 20 minutos y solo una sartén y un microondas. No me gusta el picante. Dame tres ideas de cena para una persona, de la más fácil a la más elaborada, con los pasos cortos y numerados. Dime también qué hago con el yogur.",
+   "plantilla": "Tengo en la nevera [lo que tengo]. En la despensa hay [despensa]. Tengo [tiempo] y solo [utensilios]. [No me gusta / alergias]. Dame [nº de ideas] ideas de cena, de la más fácil a la más elaborada, con los pasos cortos y numerados.",
+   "fecha": "2026-12-02",
+   "youtube_id_privado": "d3EkxnG1soU",
+   "pasos": [
+    "Cuéntale lo que tienes en la nevera y en la despensa.",
+    "Dile cuánto tiempo tienes y con qué cocinas.",
+    "Añade tus manías y alergias.",
+    "Pídele varias opciones, de la más fácil a la más elaborada.",
+    "Revisa ingredientes, tiempos y alergias.",
+    "Si algo no encaja, pídele cambios."
+   ],
+   "faq": [
+    [
+     "¿Y si no tengo casi nada en la nevera?",
+     "Cuéntaselo igual: con tres cosas y la despensa ya puede proponerte algo. Pídele varias opciones y elige tú."
+    ],
+    [
+     "¿Me puedo fiar con las alergias?",
+     "La IA solo sabe lo que le cuentas. Dile siempre tus alergias y revisa tú los ingredientes antes de cocinar."
+    ],
+    [
+     "¿Y el yogur que caduca hoy?",
+     "Pregúntaselo, como en el vídeo. Pero la fecha y el olor los compruebas tú: la IA no ve tu nevera."
+    ]
+   ],
+   "descripcion": "¿Abres la nevera y no sabes qué cenar? Te enseño a contarle a una IA (en este caso, Claude) lo que tienes, el tiempo y tus manías, para que te proponga varias cenas posibles. Sin tecnicismos."
   },
   {
    "n": 3,
@@ -107,15 +130,38 @@
    "personaje": "Nuria recibe un PDF de 40 páginas de normas internas de Logística Pingüino para la reunión de mañana.",
    "aprende": "Pedir un resumen con formato y comprobarlo contra el original.",
    "gag": "El PDF se titula \"Breve resumen\".",
-   "estado": "proximamente",
-   "youtube_id": "",
-   "miniatura": "",
-   "duracion": "",
-   "resumen": "",
-   "prompt": "",
-   "plantilla": "",
-   "descargable": "",
-   "fecha": ""
+   "estado": "publicable",
+   "youtube_id": "IOZTH6LxD10",
+   "miniatura": "caso3",
+   "duracion": "3:07",
+   "resumen": "Nuria (ficticia), de Logística Pingüino (empresa inventada), tiene reunión mañana sobre una normativa interna de 40 páginas que se titula «Breve resumen». Le pedimos a una IA (en este caso, Claude) un resumen en cinco puntos, lo que cambia para su turno y tres preguntas para la reunión, con la página de cada punto. Después comprobamos dos o tres puntos en el original.",
+   "prompt": "Te adjunto la normativa interna de turnos y vacaciones de mi empresa. Mañana tengo una reunión sobre ella y trabajo en el almacén, en turno de mañana. Hazme: 1) un resumen en 5 puntos clave, 2) lo que cambia para alguien del turno de mañana, y 3) tres preguntas que debería hacer en la reunión. Al lado de cada punto, indica la página donde lo dice. Si algo no está claro en el documento, dímelo en lugar de suponerlo.",
+   "plantilla": "Te adjunto [qué documento]. Lo necesito para [para qué] y trabajo como [mi puesto]. Hazme: 1) un resumen en [nº de puntos] puntos clave, 2) lo que cambia para alguien como yo y 3) tres preguntas que debería hacer. Al lado de cada punto, indica la página. Si algo no está claro en el documento, dímelo en lugar de suponerlo.",
+   "fecha": "2026-12-02",
+   "youtube_id_privado": "IOZTH6LxD10",
+   "pasos": [
+    "Mira primero qué documentos puedes subir: nada confidencial de tu empresa sin permiso.",
+    "Adjunta el documento y di para qué lo quieres.",
+    "Pide un formato: puntos clave, lo que te afecta y preguntas.",
+    "Pide la página o la cita de cada punto.",
+    "Comprueba dos o tres puntos en el original.",
+    "Pregunta lo que no te quede claro."
+   ],
+   "faq": [
+    [
+     "¿Puedo subir cualquier documento del trabajo?",
+     "No. Antes de subir nada, mira qué permite tu empresa. En el vídeo usamos un documento inventado."
+    ],
+    [
+     "¿Me puedo fiar del resumen?",
+     "Úsalo como guía, no como sustituto: pide la página de cada punto y comprueba dos o tres en el original."
+    ],
+    [
+     "¿Y si se inventa algo?",
+     "Por eso le pedimos que avise cuando algo no esté claro y que cite la frase exacta. Si no la encuentras en el documento, no te lo creas."
+    ]
+   ],
+   "descripcion": "¿Te han mandado un PDF eterno para mañana? Te enseño a pedirle a una IA (en este caso, Claude) un resumen útil: puntos clave, lo que te afecta, preguntas para la reunión y la página de cada cosa para poder comprobarlo."
   },
   {
    "n": 4,
@@ -126,15 +172,38 @@
    "personaje": "Los Gómez: dos niños, tres extraescolares, un solo coche.",
    "aprende": "Planificar con restricciones y pedir el resultado en tabla.",
    "gag": "El perro también tiene agenda (y es la más apretada).",
-   "estado": "proximamente",
-   "youtube_id": "",
-   "miniatura": "",
-   "duracion": "",
-   "resumen": "",
-   "prompt": "",
-   "plantilla": "",
-   "descargable": "",
-   "fecha": ""
+   "estado": "publicable",
+   "youtube_id": "2OCfalx6PmU",
+   "miniatura": "caso4",
+   "duracion": "3:10",
+   "resumen": "Los Gómez (familia ficticia) tienen tres extraescolares, dos horarios de trabajo, un solo coche y a Rufo, el perro, con cita en el veterinario. Le pedimos a una IA (en este caso, Claude) una tabla de lunes a viernes con quién lleva y quién recoge a cada uno, que marque los choques de horario y proponga soluciones. Luego cambiamos un horario a última hora y le pedimos que actualice la tabla.",
+   "prompt": "Ayúdame a organizar la semana de mi familia. Somos Carlos, Lorena, Hugo (9 años) y Alba (6). Hugo tiene fútbol martes y jueves de 17:30 a 19:00. Alba tiene pintura el miércoles de 17:00 a 18:00 e inglés el viernes de 17:30 a 18:30. Carlos trabaja hasta las 19:00 los martes y hasta las 17:00 el resto de días. Lorena entra a las 7:30 los jueves y sale a las 15:30; el resto de días trabaja de 9:00 a 17:30. Solo tenemos un coche. El jueves a las 18:00 el perro tiene veterinario, a 10 minutos de casa. Hazme una tabla de lunes a viernes con quién lleva y quién recoge a cada uno, marca los choques de horario y propón soluciones para cada choque.",
+   "plantilla": "Ayúdame a organizar la semana. Somos [quién]. Actividades y horarios: [actividades y horarios]. Restricciones: [restricciones]. Hazme [formato] de lunes a viernes con quién lleva y quién recoge a cada uno, marca los choques de horario y propón soluciones.",
+   "fecha": "2026-12-02",
+   "youtube_id_privado": "2OCfalx6PmU",
+   "pasos": [
+    "Da los datos mínimos, sobre todo de los niños: nombre y edad bastan.",
+    "Di quién hace qué y cuándo.",
+    "Explica lo que no se puede (un solo coche, horarios fijos).",
+    "Pide una tabla y que marque los choques.",
+    "Pide una solución para cada choque.",
+    "Revisa trayectos y horarios antes de colgarla en la nevera."
+   ],
+   "faq": [
+    [
+     "¿Qué datos de los niños le doy?",
+     "Los mínimos: el nombre (o uno inventado) y la edad. No hace falta colegio, dirección ni nada más."
+    ],
+    [
+     "¿Y si cambia algo a mitad de semana?",
+     "Díselo en el mismo chat, como en el vídeo: actualiza la tabla y te dice qué cambia."
+    ],
+    [
+     "¿Puedo reutilizarlo cada semana?",
+     "Sí: rellena la plantilla una vez y el domingo solo cambias lo que se mueva."
+    ]
+   ],
+   "descripcion": "¿Niños, extraescolares, trabajo y un solo coche? Te enseño a pedirle a una IA (en este caso, Claude) que cuadre la semana en una tabla, marque los choques y proponga soluciones. Sin tecnicismos."
   },
   {
    "n": 5,
@@ -164,15 +233,38 @@
    "personaje": "Carmen siempre vuelve del súper sin lo importante.",
    "aprende": "Convertir una lista desordenada en una estructurada.",
    "gag": "Vuelve con cuatro paquetes de galletas y sin leche.",
-   "estado": "proximamente",
-   "youtube_id": "",
-   "miniatura": "",
-   "duracion": "",
-   "resumen": "",
-   "prompt": "",
-   "plantilla": "",
-   "descargable": "",
-   "fecha": ""
+   "estado": "publicable",
+   "youtube_id": "lpH8pgVlBC0",
+   "miniatura": "caso6",
+   "duracion": "3:01",
+   "resumen": "Carmen (ficticia) apunta la compra en el móvil, en un pósit y en la palma de la mano, y vuelve del súper con cuatro paquetes de galletas y sin leche. Pegamos su lista tal cual en una IA (en este caso, Claude) y le pedimos que la ordene por pasillos, junte repetidos, quite lo tachado y la deje con casillas para el móvil. Después la convertimos en una lista base para cada semana.",
+   "prompt": "Esta es mi lista de la compra, copiada de tres sitios distintos: «leche x2, pan, tomates, galletas, detergente, LECHE, manzanas, papel de cocina, yogures, tomate frito, pan de molde, pollo, champú, huevos, cebollas, café, más galletas no». Ordénala por pasillos de un supermercado normal (fruta y verdura, carne, lácteos, despensa, limpieza, higiene). Junta los repetidos, pon cantidades si se deducen y quita lo que yo misma he tachado. Dámela como lista con casillas para marcar en el móvil.",
+   "plantilla": "Esta es mi lista de la compra: «[mi lista tal cual]». Ordénala por pasillos ([pasillos de mi súper]). Junta los repetidos, pon cantidades si se deducen y quita lo que he tachado. Dámela como [formato].",
+   "fecha": "2026-12-02",
+   "youtube_id_privado": "lpH8pgVlBC0",
+   "pasos": [
+    "Pega el desorden tal cual, sin pasarlo a limpio.",
+    "Dile cómo agruparla: por los pasillos de tu súper.",
+    "Pide que junte repetidos y quite lo que hayas tachado.",
+    "Pide el formato que vayas a usar de verdad, como casillas en el móvil.",
+    "Repásala tú: lo que no le cuentas, no lo sabe.",
+    "Guárdala como lista base para la semana que viene."
+   ],
+   "faq": [
+    [
+     "¿Sirve para mi supermercado?",
+     "Sí: dile los pasillos en el orden en que los recorres y te la ordena así."
+    ],
+    [
+     "¿Y si se equivoca con un producto?",
+     "Pasa: solo sabe lo que le cuentas. Repásala antes de salir y corrígelo en el mismo chat."
+    ],
+    [
+     "¿Tengo que escribirla cada semana?",
+     "No: pídele una lista base con lo que compras casi siempre, como en el vídeo, y solo añades lo nuevo."
+    ]
+   ],
+   "descripcion": "¿Vuelves del súper sin lo importante? Te enseño a pegar tu lista desordenada en una IA (en este caso, Claude) y que te la devuelva ordenada por pasillos, sin repetidos y con casillas para el móvil. Sin tecnicismos."
   },
   {
    "n": 7,
@@ -183,15 +275,38 @@
    "personaje": "Sergio coordina la primera reunión de su equipo en Muebles Ondulados.",
    "aprende": "Crear una agenda con tiempos, objetivos y responsables.",
    "gag": "La última reunión duró dos horas y concluyó \"hacer otra reunión\".",
-   "estado": "proximamente",
-   "youtube_id": "",
-   "miniatura": "",
-   "duracion": "",
-   "resumen": "",
-   "prompt": "",
-   "plantilla": "",
-   "descargable": "",
-   "fecha": ""
+   "estado": "publicable",
+   "youtube_id": "F4uv5DRoe3U",
+   "miniatura": "caso7",
+   "duracion": "2:48",
+   "resumen": "Sergio (ficticio) acaba de estrenar cargo en Muebles Ondulados (empresa inventada) y el lunes tiene su primera reunión con el equipo; la última que vivió duró dos horas y acabó en «hacer otra reunión». Le pedimos a una IA (en este caso, Claude) un orden del día de 30 minutos con hora, objetivo y responsable por punto, y que diga qué dejaría fuera. Luego lo convertimos en la convocatoria para el equipo.",
+   "prompt": "Coordino un equipo de cinco personas en una empresa de muebles y el lunes tengo mi primera reunión con ellos. Dura 30 minutos como máximo. Al acabar quiero tener decidido quién lleva cada parte del pedido grande de diciembre. Temas: presentarme, repaso del pedido de diciembre, reparto de tareas, turnos de vacaciones de Navidad y dudas. Hazme un orden del día con la hora de cada punto, el objetivo y quién lo presenta. Si no cabe todo en 30 minutos, dime qué dejarías fuera.",
+   "plantilla": "Tengo una reunión de [duración] con [quién]. Al acabar quiero tener decidido [objetivo]. Temas: [temas]. Hazme un orden del día con la hora de cada punto, el objetivo y quién lo presenta. Si no cabe todo, dime qué dejarías fuera.",
+   "fecha": "2026-12-02",
+   "youtube_id_privado": "F4uv5DRoe3U",
+   "pasos": [
+    "Dile para qué es la reunión: qué quieres tener decidido al acabar.",
+    "Dale los temas y el tiempo total.",
+    "Pide hora, objetivo y responsable en cada punto.",
+    "Déjale decir qué sobra si no cabe.",
+    "Revisa los tiempos pensando en tu equipo.",
+    "Pídele el mensaje de convocatoria."
+   ],
+   "faq": [
+    [
+     "¿Y si no cabe todo en el tiempo?",
+     "Pídele que te diga qué dejaría fuera, como en el vídeo. La decisión final es tuya."
+    ],
+    [
+     "¿Sirve para reuniones fuera del trabajo?",
+     "Sí: la del colegio, la de la comunidad o la de la peña. Cambia los temas y el objetivo."
+    ],
+    [
+     "¿Puede escribir también la convocatoria?",
+     "Sí, en el mismo chat: un mensaje corto con el orden del día y lo que cada uno tiene que traer pensado."
+    ]
+   ],
+   "descripcion": "¿Te toca organizar una reunión y no quieres que dure dos horas? Te enseño a pedirle a una IA (en este caso, Claude) un orden del día con tiempos, objetivo y responsable por punto, y a dejar que te diga qué sobra. Sin tecnicismos."
   },
   {
    "n": 8,
@@ -202,15 +317,38 @@
    "personaje": "Pilar, presidenta de la comunidad a su pesar, tiene que anunciar la derrama del ascensor.",
    "aprende": "Comunicar algo incómodo con claridad y tono diplomático.",
    "gag": "El grupo lleva 47 mensajes discutiendo sobre el felpudo del 3º B.",
-   "estado": "proximamente",
-   "youtube_id": "",
-   "miniatura": "",
-   "duracion": "",
-   "resumen": "",
-   "prompt": "",
-   "plantilla": "",
-   "descargable": "",
-   "fecha": ""
+   "estado": "publicable",
+   "youtube_id": "mVwezoUlI8Y",
+   "miniatura": "caso8",
+   "duracion": "3:07",
+   "resumen": "Pilar (ficticia) es presidenta de su comunidad a su pesar y tiene que anunciar la derrama del ascensor en un grupo que lleva 47 mensajes hablando de un felpudo. Le pedimos a una IA (en este caso, Claude) un mensaje claro y diplomático: primero el dato, luego el porqué, qué hacer y hasta cuándo, y las preguntas que van a llegar. Después lo hacemos más cálido sin alargarlo.",
+   "prompt": "Soy la presidenta de una comunidad de vecinos de doce pisos. En la junta del martes se aprobó arreglar el ascensor con una derrama de 180 euros por piso, que se puede pagar en dos plazos de 90 euros, en enero y en marzo, por transferencia a la cuenta de la comunidad. Escríbeme un mensaje para el grupo de vecinos: claro, amable y corto, que se lea bien en el móvil. Empieza por el dato, explica el porqué en una frase y termina con qué tiene que hacer cada uno y hasta cuándo. Adelántate a las dos preguntas que más van a hacer.",
+   "plantilla": "Escríbeme un mensaje para [grupo]. Ha pasado esto: [qué ha pasado]. Cuesta [cuánto], se paga [cuándo] y [cómo]. Quiero un tono [tono], claro y corto, que se lea bien en el móvil. Empieza por el dato, explica el porqué en una frase y termina con qué tiene que hacer cada uno. Adelántate a estas preguntas: [preguntas que espero].",
+   "fecha": "2026-12-02",
+   "youtube_id_privado": "mVwezoUlI8Y",
+   "pasos": [
+    "Empieza por el dato: qué se aprobó y cuánto cuesta.",
+    "Explica el porqué en una frase.",
+    "Di qué tiene que hacer cada uno y hasta cuándo.",
+    "Pídele que se adelante a las preguntas.",
+    "Ajusta el tono si suena a notificación del banco.",
+    "No metas datos personales de los vecinos en la IA."
+   ],
+   "faq": [
+    [
+     "¿Pongo los nombres y pisos de los vecinos?",
+     "Mejor no: para el mensaje no hacen falta y son datos personales de otras personas."
+    ],
+    [
+     "¿Y si el mensaje queda frío?",
+     "Pídele que lo haga más cálido sin alargarlo, como en el vídeo."
+    ],
+    [
+     "¿Vale para otras noticias de la comunidad?",
+     "Sí: obras, cortes de agua o cambios de horario. Cambia los huecos de la plantilla."
+    ]
+   ],
+   "descripcion": "¿Tienes que dar una mala noticia en el grupo de vecinos? Te enseño a pedirle a una IA (en este caso, Claude) un mensaje claro y diplomático: primero el dato, luego el porqué, qué hacer y hasta cuándo, y las preguntas que van a llegar. Sin tecnicismos."
   },
   {
    "n": 9,
@@ -221,15 +359,38 @@
    "personaje": "Ana tiene las notas de la reunión en una servilleta; la próxima vez invita a la IA a la reunión.",
    "aprende": "Camino A (gratis, para todos): pegar las notas y obtener un acta con responsables, fechas y huecos detectados. Camino B (si tu empresa tiene Claude Team/Enterprise y usa Google Meet): invitar a Claude a la reunión para que tome notas y tareas solo, y avisar antes a los asistentes.",
    "gag": "Una nota dice solo \"¡¡OJO!!\"; y en la reunión hay un participante que no abre la boca... y lo apunta todo.",
-   "estado": "proximamente",
-   "youtube_id": "",
-   "miniatura": "",
-   "duracion": "",
-   "resumen": "",
-   "prompt": "",
-   "plantilla": "",
-   "descargable": "",
-   "fecha": ""
+   "estado": "publicable",
+   "youtube_id": "_H5Xk0nWy5Q",
+   "miniatura": "caso9",
+   "duracion": "2:59",
+   "resumen": "Ana (ficticia), de Gestoría Papeles en Regla (empresa inventada), apuntó la reunión del lunes en una servilleta, y una de las notas dice solo «¡¡OJO!!». Camino A, gratis y para todos: pegamos sus notas en una IA (en este caso, Claude) y sale un acta con decisiones, tareas, responsables, fechas y lo que falta confirmar. Camino B: si tu empresa tiene Claude Team o Enterprise y usa Google Meet, puedes invitar a Claude a la reunión para que tome notas y tareas (función en beta), avisando antes a todos.",
+   "prompt": "Estas son mis notas de la reunión de equipo del lunes en una gestoría, tal cual las apunté: «Marta → clientes nuevos (los 3 de la semana pasada). Plazo IVA 20? confirmar. Luis vacaciones 22 al 2, ¿quién cubre? Revisar plantilla facturas, yo. ¡¡OJO!!». Conviértelas en un acta breve con: decisiones, tareas con responsable y fecha, y una lista aparte de lo que no está claro o falta confirmar. No inventes nada que no esté en las notas.",
+   "plantilla": "Estas son mis notas de la reunión de [de qué], tal cual las apunté: «[mis notas]». Conviértelas en un acta breve con: decisiones, tareas con responsable y fecha, y una lista aparte de lo que no está claro o falta confirmar. No inventes nada que no esté en las notas.",
+   "fecha": "2026-12-02",
+   "youtube_id_privado": "_H5Xk0nWy5Q",
+   "pasos": [
+    "Pega las notas tal cual, con faltas y flechas.",
+    "Pide decisiones, tareas, responsables y fechas.",
+    "Pídele que no invente y que marque lo que no está claro.",
+    "Confirma tú lo dudoso antes de enviar el acta.",
+    "Si invitas a una IA a la reunión, avisa antes a todos y pide permiso.",
+    "Comprueba que tu plan lo incluye y qué pasa con los invitados externos."
+   ],
+   "faq": [
+    [
+     "¿Necesito un plan de pago?",
+     "Para el camino A, no: basta con pegar tus notas. El camino B (Claude en la reunión) solo está en los planes Team y Enterprise y en beta; compruébalo antes, porque puede cambiar."
+    ],
+    [
+     "¿Tengo que avisar si invito a la IA a la reunión?",
+     "Sí. Entra como un participante visible, pero avisa antes a todos y pide su permiso."
+    ],
+    [
+     "¿Y si hay gente de fuera de la empresa?",
+     "Por defecto no entra si hay invitados externos y sale si entra uno; un administrador puede cambiarlo."
+    ]
+   ],
+   "descripcion": "¿Sales de las reuniones con notas que ni tú entiendes? Te enseño dos caminos: pegar tus notas en una IA (en este caso, Claude) para sacar un acta con tareas, responsables y fechas, o invitar a la IA a la reunión para que tome notas por ti."
   },
   {
    "n": 10,
@@ -240,15 +401,38 @@
    "personaje": "Tomás no entiende qué son los \"peajes\" de su factura (factura inventada).",
    "aprende": "Pedir explicaciones sencillas y qué datos tapar antes de pegar un documento.",
    "gag": "Tomás cree que \"potencia contratada\" es lo que levanta en el gimnasio.",
-   "estado": "proximamente",
-   "youtube_id": "",
-   "miniatura": "",
-   "duracion": "",
-   "resumen": "",
-   "prompt": "",
-   "plantilla": "",
-   "descargable": "",
-   "fecha": ""
+   "estado": "publicable",
+   "youtube_id": "tZpHTnzoCWA",
+   "miniatura": "caso10",
+   "duracion": "3:40",
+   "resumen": "A Tomás (ficticio) le llega una factura de la luz más alta de lo normal y cree que la potencia contratada es lo que levanta en el gimnasio. Antes de nada, tapamos los datos personales. Después pegamos solo conceptos e importes en una IA (en este caso, Claude) y le pedimos que la explique como si fuera la primera vez: qué depende del consumo, qué se paga igual y por qué ha subido. Por último, tres ideas sencillas para que baje.",
+   "prompt": "Esta es mi factura de la luz de este mes, sin mis datos personales. Periodo: 30 días. Potencia contratada: 4,6 kW. Consumo: 310 kWh (el mes pasado fueron 220 kWh). Término de potencia: 15,20 €. Término de energía: 58,90 €. Impuesto eléctrico: 3,80 €. Alquiler de equipos: 0,81 €. IVA: 16,53 €. Total: 95,24 €. Explícamela como si nunca hubiera visto una factura: qué es cada concepto en una frase, qué parte depende de lo que consumo y qué parte pago aunque no encienda nada. Y dime por qué puede haber subido respecto al mes pasado.",
+   "plantilla": "Este es [documento sin datos personales]. No entiendo [qué no entiendo]. Explícamelo como si [para quién lo explicas]: qué es cada concepto en una frase y qué parte depende de mí.",
+   "fecha": "2026-12-02",
+   "youtube_id_privado": "tZpHTnzoCWA",
+   "pasos": [
+    "Tapa tus datos antes de pegar nada: nombre, DNI, dirección, CUPS, IBAN y número de contrato.",
+    "Copia solo conceptos e importes.",
+    "Pide que te lo explique como si fuera la primera vez.",
+    "Pregunta qué parte depende de lo que consumes.",
+    "Pide ideas sencillas para la próxima factura.",
+    "Para cambiar de tarifa, la última palabra es tuya y de tu compañía."
+   ],
+   "faq": [
+    [
+     "¿Qué datos tengo que tapar?",
+     "Nombre, DNI, dirección, CUPS, IBAN y número de contrato. Para entender la factura bastan los conceptos y los importes."
+    ],
+    [
+     "¿Me dice qué tarifa contratar?",
+     "Te ayuda a entender la factura y a comparar, pero la decisión es tuya y conviene confirmarla con tu compañía."
+    ],
+    [
+     "¿Vale para otros papeles?",
+     "Sí: contratos o cartas del banco. Tapa siempre los datos personales antes de pegarlos."
+    ]
+   ],
+   "descripcion": "¿Te llega la factura de la luz y no entiendes ni la mitad? Te enseño a pedirle a una IA (en este caso, Claude) que te la explique como si fuera la primera vez: qué pagas aunque no consumas, qué depende de ti y por qué ha subido. Y antes de nada, qué datos tapar antes de pegar un documento."
   },
   {
    "n": 11,
