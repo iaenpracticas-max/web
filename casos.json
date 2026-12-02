@@ -77,7 +77,9 @@
      "¿Sirve para otras malas noticias?",
      "Sí: retrasos, cambios de precio, «esto al final no llega»... La plantilla gratuita tiene huecos para tu caso."
     ]
-   ]
+   ],
+   "titulo_seo": "Cómo escribir un correo difícil con IA",
+   "desc_seo": "Pídele a una IA un correo difícil (un retraso, una mala noticia) que suene a ti: qué contarle, cómo pedir cambios y qué revisar antes de enviarlo."
   },
   {
    "n": 2,
@@ -119,7 +121,9 @@
      "Pregúntaselo, como en el vídeo. Pero la fecha y el olor los compruebas tú: la IA no ve tu nevera."
     ]
    ],
-   "descripcion": "¿Abres la nevera y no sabes qué cenar? Te enseño a contarle a una IA (en este caso, Claude) lo que tienes, el tiempo y tus manías, para que te proponga varias cenas posibles. Sin tecnicismos."
+   "descripcion": "¿Abres la nevera y no sabes qué cenar? Te enseño a contarle a una IA (en este caso, Claude) lo que tienes, el tiempo y tus manías, para que te proponga varias cenas posibles. Sin tecnicismos.",
+   "titulo_seo": "Qué hago de cena con lo que hay en la nevera (con IA)",
+   "desc_seo": "Cuéntale a una IA lo que tienes en la nevera, el tiempo y tus manías, y te propone varias cenas posibles. Caso práctico con plantilla gratis."
   },
   {
    "n": 3,
@@ -161,7 +165,9 @@
      "Por eso le pedimos que avise cuando algo no esté claro y que cite la frase exacta. Si no la encuentras en el documento, no te lo creas."
     ]
    ],
-   "descripcion": "¿Te han mandado un PDF eterno para mañana? Te enseño a pedirle a una IA (en este caso, Claude) un resumen útil: puntos clave, lo que te afecta, preguntas para la reunión y la página de cada cosa para poder comprobarlo."
+   "descripcion": "¿Te han mandado un PDF eterno para mañana? Te enseño a pedirle a una IA (en este caso, Claude) un resumen útil: puntos clave, lo que te afecta, preguntas para la reunión y la página de cada cosa para poder comprobarlo.",
+   "titulo_seo": "Resumir un documento largo con IA (para principiantes)",
+   "desc_seo": "Convierte un PDF eterno en un resumen útil: puntos clave, lo que te afecta y preguntas para la reunión, con la página de cada cosa para comprobarlo."
   },
   {
    "n": 4,
@@ -203,7 +209,9 @@
      "Sí: rellena la plantilla una vez y el domingo solo cambias lo que se mueva."
     ]
    ],
-   "descripcion": "¿Niños, extraescolares, trabajo y un solo coche? Te enseño a pedirle a una IA (en este caso, Claude) que cuadre la semana en una tabla, marque los choques y proponga soluciones. Sin tecnicismos."
+   "descripcion": "¿Niños, extraescolares, trabajo y un solo coche? Te enseño a pedirle a una IA (en este caso, Claude) que cuadre la semana en una tabla, marque los choques y proponga soluciones. Sin tecnicismos.",
+   "titulo_seo": "Organizar la semana de la familia con IA",
+   "desc_seo": "Niños, extraescolares, trabajo y un solo coche: pide a una IA que cuadre la semana en una tabla, marque los choques y proponga soluciones."
   },
   {
    "n": 5,
@@ -264,7 +272,9 @@
      "No: pídele una lista base con lo que compras casi siempre, como en el vídeo, y solo añades lo nuevo."
     ]
    ],
-   "descripcion": "¿Vuelves del súper sin lo importante? Te enseño a pegar tu lista desordenada en una IA (en este caso, Claude) y que te la devuelva ordenada por pasillos, sin repetidos y con casillas para el móvil. Sin tecnicismos."
+   "descripcion": "¿Vuelves del súper sin lo importante? Te enseño a pegar tu lista desordenada en una IA (en este caso, Claude) y que te la devuelva ordenada por pasillos, sin repetidos y con casillas para el móvil. Sin tecnicismos.",
+   "titulo_seo": "Lista de la compra por pasillos con IA",
+   "desc_seo": "Pega tu lista desordenada en una IA y recíbela ordenada por pasillos, sin repetidos y con casillas para marcar en el móvil. Plantilla gratis."
   },
   {
    "n": 7,
@@ -306,7 +316,9 @@
      "Sí, en el mismo chat: un mensaje corto con el orden del día y lo que cada uno tiene que traer pensado."
     ]
    ],
-   "descripcion": "¿Te toca organizar una reunión y no quieres que dure dos horas? Te enseño a pedirle a una IA (en este caso, Claude) un orden del día con tiempos, objetivo y responsable por punto, y a dejar que te diga qué sobra. Sin tecnicismos."
+   "descripcion": "¿Te toca organizar una reunión y no quieres que dure dos horas? Te enseño a pedirle a una IA (en este caso, Claude) un orden del día con tiempos, objetivo y responsable por punto, y a dejar que te diga qué sobra. Sin tecnicismos.",
+   "titulo_seo": "Orden del día de una reunión con IA",
+   "desc_seo": "Pide a una IA un orden del día con tiempos, objetivo y responsable por punto, y deja que te diga qué sobra para que la reunión no dure dos horas."
   },
   {
    "n": 8,
@@ -348,7 +360,9 @@
      "Sí: obras, cortes de agua o cambios de horario. Cambia los huecos de la plantilla."
     ]
    ],
-   "descripcion": "¿Tienes que dar una mala noticia en el grupo de vecinos? Te enseño a pedirle a una IA (en este caso, Claude) un mensaje claro y diplomático: primero el dato, luego el porqué, qué hacer y hasta cuándo, y las preguntas que van a llegar. Sin tecnicismos."
+   "descripcion": "¿Tienes que dar una mala noticia en el grupo de vecinos? Te enseño a pedirle a una IA (en este caso, Claude) un mensaje claro y diplomático: primero el dato, luego el porqué, qué hacer y hasta cuándo, y las preguntas que van a llegar. Sin tecnicismos.",
+   "titulo_seo": "Mensaje al grupo de vecinos con IA, sin liarla",
+   "desc_seo": "Da una mala noticia en el grupo de vecinos con un mensaje claro y diplomático: el dato, el porqué, qué hacer y hasta cuándo. Con plantilla gratis."
   },
   {
    "n": 9,
@@ -390,7 +404,9 @@
      "Por defecto no entra si hay invitados externos y sale si entra uno; un administrador puede cambiarlo."
     ]
    ],
-   "descripcion": "¿Sales de las reuniones con notas que ni tú entiendes? Te enseño dos caminos: pegar tus notas en una IA (en este caso, Claude) para sacar un acta con tareas, responsables y fechas, o invitar a la IA a la reunión para que tome notas por ti."
+   "descripcion": "¿Sales de las reuniones con notas que ni tú entiendes? Te enseño dos caminos: pegar tus notas en una IA (en este caso, Claude) para sacar un acta con tareas, responsables y fechas, o invitar a la IA a la reunión para que tome notas por ti.",
+   "titulo_seo": "De notas sueltas a acta con tareas, con IA",
+   "desc_seo": "Convierte tus notas de reunión en un acta con tareas, responsables y fechas, o invita a la IA a la reunión para que tome notas por ti."
   },
   {
    "n": 10,
@@ -432,7 +448,9 @@
      "Sí: contratos o cartas del banco. Tapa siempre los datos personales antes de pegarlos."
     ]
    ],
-   "descripcion": "¿Te llega la factura de la luz y no entiendes ni la mitad? Te enseño a pedirle a una IA (en este caso, Claude) que te la explique como si fuera la primera vez: qué pagas aunque no consumas, qué depende de ti y por qué ha subido. Y antes de nada, qué datos tapar antes de pegar un documento."
+   "descripcion": "¿Te llega la factura de la luz y no entiendes ni la mitad? Te enseño a pedirle a una IA (en este caso, Claude) que te la explique como si fuera la primera vez: qué pagas aunque no consumas, qué depende de ti y por qué ha subido. Y antes de nada, qué datos tapar antes de pegar un documento.",
+   "titulo_seo": "Entender la factura de la luz con IA",
+   "desc_seo": "Pide a una IA que te explique la factura de la luz: qué pagas aunque no consumas, qué depende de ti y por qué ha subido. Y qué datos tapar antes."
   },
   {
    "n": 11,

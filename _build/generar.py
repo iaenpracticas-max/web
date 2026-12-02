@@ -16,6 +16,7 @@ e = lambda s: html.escape(str(s or ""), quote=True)
 VER = __import__("time").strftime("%Y%m%d%H%M")
 AVISO = "Canal independiente, sin relación con Anthropic. Claude es una marca de Anthropic, PBC. Las demás marcas pertenecen a sus titulares."
 TITULAR = "Sabina Escola Ruiz"
+LEGAL_FECHA = "2026-12-01"   # cambiar solo cuando cambie el texto legal (antes: fecha de cada regeneración)
 PEND = lambda t: f'<span class="pendiente">[PENDIENTE: {e(t)}]</span>'
 
 def escribe(rel, texto):
@@ -55,12 +56,12 @@ ROMBO = ('<svg class="senal" viewBox="0 0 60 60" role="img" aria-label="Señal d
 def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld=None, tipo="website", indexar=True):
     canon = SITIO + ruta
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
-    robots = "" if indexar else '<meta name="robots" content="noindex">'
+    robots = '<meta name="robots" content="max-image-preview:large">' if indexar else '<meta name="robots" content="noindex">'
     return f"""<!doctype html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(titulo)}</title><meta name="description" content="{e(desc)}">{robots}
-<link rel="canonical" href="{canon}">
+{f'<link rel="canonical" href="{canon}">' if indexar else ''}
 <meta property="og:type" content="{tipo}"><meta property="og:site_name" content="IA en Prácticas"><meta property="og:locale" content="es_ES">
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
 <meta property="og:image" content="{SITIO}{og_img}"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">
@@ -88,15 +89,20 @@ def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld
 <script src="/js/web.js?v={VER}" defer></script>
 <div class="aviso-modal" id="avisoModal" role="dialog" aria-modal="true" aria-labelledby="avisoTit" hidden><div class="aviso-caja"><button type="button" class="aviso-cerrar" aria-label="Cerrar">×</button><div class="aviso-placa" aria-hidden="true">L</div><h3 id="avisoTit">¡Apuntado en tu cuaderno de prácticas!</h3><p>El <strong id="avisoCaso">caso</strong> está en preparación. ¿Te avisamos cuando salga?</p><p class="muted">Un correo por semana con el caso nuevo y un prompt para copiar. Y de regalo, «Los 10 prompts de supervivencia».</p><a class="btn btn-p" id="avisoBtn" href="{D['newsletter']}" target="_blank" rel="noopener">Sí, avisadme</a> <button type="button" class="btn btn-s aviso-no">Ahora no</button></div></div></body></html>"""
 
+def titulo_seo(c):
+    """Título para <title> (≤60 caracteres): titulo_seo del caso y la marca solo si cabe."""
+    t = c.get("titulo_seo") or c["titulo"]
+    return f"{t} · IA en Prácticas" if len(t) + 18 <= 60 else t
+
 def menu(ruta):
     """Enlaces del menú con el activo marcado (aria-current)."""
     activo = "casos" if ruta.startswith("/casos/") else {"/": "inicio", "/niveles.html": "niveles", "/sobre.html": "sobre"}.get(ruta, "")
     items = [("inicio", "/", "Inicio"), ("niveles", "/niveles.html", "Niveles"), ("casos", "/#casos", "Casos"), ("sobre", "/sobre.html", "Quiénes somos")]
     return "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == activo else ""}>{txt}</a>' for k, h, txt in items)
 
-def video(vid, miniatura, titulo, dur="", ancho=1280):
+def video(vid, miniatura, titulo, dur="", ancho=1280, principal=False):
     pend = not vid or vid == "PENDIENTE"
-    img = f'<img src="/img/{miniatura}.webp" width="{ancho}" height="{ancho * 9 // 16}" alt="Miniatura del vídeo: {e(titulo)}" loading="lazy" decoding="async">'
+    img = f'<img src="/img/{miniatura}.webp" width="{ancho}" height="{ancho * 9 // 16}" alt="Miniatura del vídeo: {e(titulo)}" ' + ('fetchpriority="high" decoding="async">' if principal else 'loading="lazy" decoding="async">')
     if pend:
         return f'<div class="video pronto" data-video-id="PENDIENTE">{img}<div class="sello" role="status">Muy pronto<small>el vídeo se estrena en breve</small></div></div>'
     return (f'<div class="video" data-video-id="{e(vid)}" data-titulo="{e(titulo)}">{img}'
@@ -170,11 +176,26 @@ def portada():
            "description": "IA para principiantes: casos del día a día en el trabajo y en casa."},
           {"@context": "https://schema.org", "@type": "Organization", "name": "IA en Prácticas", "url": SITIO + "/", "logo": SITIO + "/apple-touch-icon.png",
            "sameAs": [D["youtube"], "https://iaenpracticas.beehiiv.com"]}]
-    escribe("index.html", pagina("/", "IA en Prácticas · IA para principiantes, sin saber nada de tecnología",
+    escribe("index.html", pagina("/", "IA en Prácticas · IA para tu día a día, sin tecnicismos",
                                  "Aprende a usar la inteligencia artificial en tu día a día, en el trabajo y en casa, con casos prácticos cortos y plantillas gratis. Para principiantes.",
                                  hero + vid + CARRETERA + niveles + casos + CARRETERA + como + NEWS, jsonld=ld))
 
 # ---------------- página de caso ----------------
+def relacionados(c):
+    """Anterior y siguiente caso publicado, más uno del mismo nivel y del otro ámbito (si existe)."""
+    i = publicables.index(c); el = []
+    if i > 0: el.append(("Caso anterior", publicables[i - 1]))
+    if i + 1 < len(publicables): el.append(("Siguiente caso", publicables[i + 1]))
+    usados = {x["n"] for _, x in el} | {c["n"]}
+    otro = next((x for x in publicables if x["n"] not in usados and x["nivel"] == c["nivel"] and x["ambito"] != c["ambito"]), None)
+    if otro: el.append(("En casa" if otro["ambito"] == "casa" else "En el trabajo", otro))
+    if not el: return ""
+    return ('<section class="relacionados"><h2>Sigue practicando</h2><div class="rejilla">'
+            + "".join(f'<a class="tarjeta" href="{url_caso(x)}"><div class="examen"><span>{e(et)}</span><span>Caso {x["n"]}</span></div>'
+                      f'<img src="/img/{x["miniatura"]}-640.webp" width="640" height="360" alt="Miniatura: {e(x["titulo"])}" loading="lazy" decoding="async">'
+                      f'<div class="cuerpo"><h3>{e(x["titulo"])}</h3><p class="muted" style="margin:0">{e(x["aprende"])}</p></div></a>' for et, x in el)
+            + "</div></section>")
+
 def transcripcion(c):
     t = WEB / "_build" / "transcripciones" / f"{c['slug']}.txt"
     if not t.exists(): return ""
@@ -189,7 +210,7 @@ def pag_caso(c):
     cuerpo = f"""<div class="cont"><nav class="miga" aria-label="Ruta"><ol><li><a href="/">Inicio</a></li><li><a href="/niveles.html#nivel-{c['nivel']}">Nivel {c['nivel']}</a></li><li aria-current="page">Caso {c['n']}</li></ol></nav>
 <header class="caso-cab"><div class="chips" style="margin-bottom:12px">{chips(c)}</div><h1>{e(c['titulo'])}</h1><p class="lead muted" style="font-size:1.15rem;max-width:40em">{e(c['descripcion'])}</p></header>
 <div class="dos-col"><div>
-{video(c['youtube_id'], c['miniatura'], c['titulo'], c.get('duracion', ''))}
+{video(c['youtube_id'], c['miniatura'], c['titulo'], c.get('duracion', ''), principal=True)}
 <h2 style="margin-top:40px">De qué va</h2><p>{e(c['resumen'])}</p>
 <h2>Paso a paso</h2><div class="caja"><ol class="pasos">{"".join(f"<li><span>{e(p)}</span></li>" for p in c.get('pasos', []))}</ol></div>
 <h2>El prompt del vídeo</h2><div class="prompt" id="prompt-video">{e(c['prompt'])}</div><button class="btn btn-s btn-peq copiar" type="button" data-copiar="prompt-video" hidden>Copiar el prompt</button>
@@ -199,10 +220,10 @@ def pag_caso(c):
 <div class="caja"><h3>Tu plantilla</h3><div class="prompt" id="prompt-plantilla">{plantilla}</div><button class="btn btn-s btn-peq copiar" type="button" data-copiar="prompt-plantilla" hidden>Copiar la plantilla</button></div>
 {f'''<div class="caja"><h3>Descargable gratis</h3><p>«{e(c['descargable']['titulo'])}»: la guía con la plantilla, ejemplos y qué revisar antes de enviar.</p><a class="btn btn-p btn-peq" href="/{c['descargable']['pdf']}" download>Descargar PDF</a></div>''' if c.get('descargable') else ''}
 <div class="caja"><h3>¿Te ha servido?</h3><p>Cada semana, un caso nuevo en tu correo.</p><a class="btn btn-s btn-peq" href="{D['newsletter']}" rel="noopener">Apúntate</a></div>
-</aside></div></div>{CARRETERA}{NEWS}"""
+</aside></div>{relacionados(c)}</div>{CARRETERA}{NEWS}"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITIO + "/"},
-              {"@type": "ListItem", "position": 2, "name": f"Nivel {c['nivel']}", "item": SITIO + f"/niveles.html#nivel-{c['nivel']}"},
+              {"@type": "ListItem", "position": 2, "name": "Niveles", "item": SITIO + "/niveles.html"},
               {"@type": "ListItem", "position": 3, "name": c["titulo"], "item": SITIO + url}]},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
@@ -212,7 +233,7 @@ def pag_caso(c):
         ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": c["titulo"], "description": c["descripcion"],
                    "thumbnailUrl": [SITIO + f"/img/{c['miniatura']}-og.jpg"], "uploadDate": c["fecha"], "duration": f"PT{int(m)}M{int(s)}S",
                    "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "contentUrl": f"https://www.youtube.com/watch?v={vid}", "inLanguage": "es"})
-    escribe(f"casos/{c['slug']}/index.html", pagina(url, f"{c['titulo']} · IA en Prácticas", c["descripcion"], cuerpo,
+    escribe(f"casos/{c['slug']}/index.html", pagina(url, titulo_seo(c), c.get("desc_seo") or c["descripcion"], cuerpo,
                                                    og_img=f"/img/{c['miniatura']}-og.jpg", jsonld=ld, tipo="article"))
 
 # ---------------- páginas simples ----------------
@@ -220,9 +241,11 @@ def simple(ruta, fichero, titulo, desc, h1, contenido, indexar=True):
     escribe(fichero, pagina(ruta, titulo, desc, f'<div class="cont legal"><h1>{h1}</h1>{contenido}</div>', indexar=indexar))
 
 def simples():
+    ld_niv = [{"@context": "https://schema.org", "@type": "ItemList", "name": "Casos de IA en Prácticas", "itemListElement": [
+        {"@type": "ListItem", "position": k + 1, "url": SITIO + url_caso(c), "name": c["titulo"]} for k, c in enumerate(publicables)]}]
     escribe("niveles.html", pagina("/niveles.html", "Niveles y temario · IA en Prácticas",
         "Los 30 casos de IA en Prácticas ordenados por nivel: de la L recién puesta a rumbo al carné. Elige por dónde empezar.",
-        f'<section><div class="cont"><div class="cab-sec"><h1>Elige tu nivel</h1><p class="lead muted">Treinta casos, de menos a más. Cada uno un poco más completo, pero siempre para aprendices. Si ya no necesitas la L, sube de nivel.</p></div>{bloque_niveles()}</div></section>{NEWS}'))
+        f'<section><div class="cont"><div class="cab-sec"><h1>Elige tu nivel</h1><p class="lead muted">Treinta casos, de menos a más. Cada uno un poco más completo, pero siempre para aprendices. Si ya no necesitas la L, sube de nivel.</p></div>{bloque_niveles()}</div></section>{NEWS}', jsonld=ld_niv))
     simple("/sobre.html", "sobre.html", "Quiénes somos · IA en Prácticas", "Qué es IA en Prácticas, para quién es y cómo hacemos los vídeos.", "Quiénes somos", f"""
 <p>IA en Prácticas es un canal de YouTube, una newsletter y una pequeña colección de plantillas para aprender a usar la inteligencia artificial <b>en el día a día</b>: en el trabajo y en casa, sin saber nada de tecnología.</p>
 <h2>Para quién es</h2><p>Para quien nunca ha usado la IA, o la usa poco y le da respeto. Normal. Aquí todos llevamos la L puesta.</p>
@@ -243,7 +266,7 @@ def simples():
 <h2>Newsletter</h2><p>La suscripción se hace en <a href="{D['newsletter']}" rel="noopener">beehiiv</a>, que actúa como encargado del tratamiento. Al suscribirte, beehiiv trata tu correo electrónico para enviarte la newsletter. Base jurídica: tu consentimiento (art. 6.1.a RGPD), que puedes retirar en cualquier momento con el enlace «darse de baja» de cada correo. Los datos se conservan mientras sigas suscrito. beehiiv puede tratar datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD; consulta su política de privacidad.</p>
 <h2>Vídeos de YouTube</h2><p>Los vídeos se muestran con el modo de privacidad mejorada (youtube-nocookie.com) y <b>solo se cargan si pulsas el botón de reproducir</b>. Hasta entonces, YouTube no recibe ningún dato de tu visita. Al reproducirlos, se aplica la política de privacidad de Google.</p>
 <h2>Tus derechos</h2><p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href="mailto:iaenpracticas@gmail.com">iaenpracticas@gmail.com</a>. Si crees que no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
-<p class="muted">Última actualización: {HOY}.</p>""")
+<p class="muted">Última actualización: {LEGAL_FECHA}.</p>""")
     simple("/cookies.html", "cookies.html", "Política de cookies · IA en Prácticas", "Esta web no usa cookies propias. Te explicamos cómo funcionan los vídeos incrustados.", "Política de cookies", """
 <p><b>Esta web no instala cookies propias</b> ni usa herramientas de analítica o publicidad.</p>
 <h2>Vídeos de YouTube</h2><p>Los vídeos se cargan con el modo de privacidad mejorada (youtube-nocookie.com) y solo cuando pulsas «reproducir». Antes de ese clic, solo ves una imagen alojada en esta web. Al reproducir, YouTube (Google) puede usar almacenamiento local o cookies según su propia política.</p>
@@ -253,9 +276,12 @@ def simples():
         f'<section class="hero"><div class="cont"><div><span class="etiqueta">ERROR 404</span><h1>Esta página se ha <span class="verde">calado</span></h1><p class="lead">Pasa hasta con la L puesta. Vuelve al inicio y elige un caso.</p><div class="ctas"><a class="btn btn-p" href="/">Ir al inicio</a><a class="btn btn-s" href="/niveles.html">Ver los niveles</a></div></div></div></section>', indexar=False))
 
 def tecnicos():
-    urls = ["/", "/niveles.html", "/sobre.html"] + [url_caso(c) for c in publicables] + ["/aviso-legal.html", "/privacidad.html", "/cookies.html"]
+    # lastmod real: fecha del caso; portada y niveles, la del último caso; el resto, la de su texto (no la de cada regeneración)
+    ultimo = max([c.get("fecha") or LEGAL_FECHA for c in publicables] + [LEGAL_FECHA])
+    urls = [("/", ultimo), ("/niveles.html", ultimo), ("/sobre.html", LEGAL_FECHA)] + [(url_caso(c), c.get("fecha") or ultimo) for c in publicables] \
+         + [("/aviso-legal.html", LEGAL_FECHA), ("/privacidad.html", LEGAL_FECHA), ("/cookies.html", LEGAL_FECHA)]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sm += "".join(f"  <url><loc>{SITIO}{u}</loc><lastmod>{HOY}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+    sm += "".join(f"  <url><loc>{SITIO}{u}</loc><lastmod>{f}</lastmod></url>\n" for u, f in urls) + "</urlset>\n"
     escribe("sitemap.xml", sm)
     escribe("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /_build/\nDisallow: /_capturas/\n\nSitemap: {SITIO}/sitemap.xml\n")
     escribe("CNAME", "iaenpracticas.com\n")
