@@ -81,7 +81,7 @@ def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld
 </div></header>
 <main id="contenido">{cuerpo}</main>
 <footer class="pie"><div class="cont">
-<nav aria-label="Legal y enlaces"><a href="/">Inicio</a><a href="/niveles.html">Niveles</a><a href="/sobre.html">Quiénes somos</a><a href="{D['youtube']}" rel="noopener">YouTube</a><a href="{D['newsletter']}" rel="noopener">Newsletter</a><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav>
+<nav aria-label="Legal y enlaces"><a href="/">Inicio</a><a href="/niveles.html">Niveles</a><a href="/sobre.html">Quiénes somos</a><a href="{D['youtube']}" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@iaenpracticas" rel="noopener">TikTok</a><a href="https://www.instagram.com/iaenpracticas/" rel="noopener">Instagram</a><a href="{D['newsletter']}" rel="noopener">Newsletter</a><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav>
 <p class="aviso">{AVISO} Las personas y empresas de los casos son ficticias; las respuestas de la IA son reales y se muestran en una interfaz propia (recreación).</p>
 <p>© <span class="anio">{date.today().year}</span> IA en Prácticas · IA para principiantes</p>
 </div></footer>
@@ -183,7 +183,7 @@ def portada():
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "IA en Prácticas", "url": SITIO + "/", "inLanguage": "es",
            "description": "IA para principiantes: casos del día a día en el trabajo y en casa."},
           {"@context": "https://schema.org", "@type": "Organization", "name": "IA en Prácticas", "url": SITIO + "/", "logo": SITIO + "/apple-touch-icon.png",
-           "sameAs": [D["youtube"], "https://iaenpracticas.beehiiv.com"]}]
+           "sameAs": [D["youtube"], "https://iaenpracticas.beehiiv.com", "https://www.tiktok.com/@iaenpracticas", "https://www.instagram.com/iaenpracticas/"]}]
     escribe("index.html", pagina("/", "IA en Prácticas · IA para tu día a día, sin tecnicismos",
                                  "Aprende a usar la inteligencia artificial en tu día a día, en el trabajo y en casa, con casos prácticos cortos y plantillas gratis. Para principiantes.",
                                  hero + vid + CARRETERA + niveles + casos + CARRETERA + como + NEWS, jsonld=ld))
