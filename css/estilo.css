@@ -228,3 +228,6 @@ summary{cursor:pointer;font-weight:600}
 .pack-portada{border:3px solid var(--tinta);border-radius:18px;box-shadow:10px 10px 0 var(--tinta);transform:rotate(1.5deg)}
 .form-beehiiv{width:100%;max-width:520px;height:320px;border:0}
 .dos-col .rejilla-prompts{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+
+/* SEO · enlazado interno: «Sigue practicando» en las páginas de caso */
+.relacionados{padding:40px 0 48px}.relacionados h2{margin-bottom:18px}
