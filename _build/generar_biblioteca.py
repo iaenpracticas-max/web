@@ -66,6 +66,9 @@ def caja_afiliado(con):
 def caja_video(p):
     if p["caso"]:
         c = CASOS[p["caso"]]
+        if c["estado"] == "publicable" and c.get("youtube_id") and c["youtube_id"] != "PENDIENTE":   # el vídeo ya va incrustado bajo el prompt
+            return (f'<div class="caja"><h3>Del caso {c["n"]}</h3><p>Este prompt sale de «{e(c["titulo"])}». En la ficha del caso tienes la plantilla y el descargable.</p>'
+                    f'<a class="btn btn-p btn-peq" href="/casos/{c["slug"]}/">Ver el caso {c["n"]}</a></div>')
         if c["estado"] == "publicable":
             return (f'<div class="caja"><h3>Lo ves en el vídeo</h3><a class="mini-caso" href="/casos/{c["slug"]}/"><img src="/img/{c["miniatura"]}-640.webp" width="640" height="360" alt="" loading="lazy">'
                     f'<span>Caso {c["n"]} · {e(c["titulo"])}</span></a></div>')
@@ -75,6 +78,15 @@ def caja_video(p):
         return (f'<div class="caja"><h3>Lo ves en el vídeo</h3><p>Serie Conectores {con["n"]} · {e(con["nombre"])}: «{e(con["titulo"])}».</p>'
                 f'<a class="btn btn-p btn-peq" href="https://www.youtube.com/watch?v={e(con["youtube_id"])}" rel="noopener">Ver en YouTube</a></div>')
     return f'<div class="caja"><h3>Lo ves en el vídeo</h3><p>Serie Conectores {con["n"]} · {e(con["nombre"])}: «{e(con["titulo"])}». <b>Muy pronto</b> en el canal.</p></div>'
+
+def video_caso(p):
+    """Vídeo del caso del que sale el prompt, con la misma fachada «clic para cargar» que las fichas de caso (lite, sin autoplay al cargar)."""
+    c = CASOS.get(p["caso"]) if p["caso"] else None
+    if not c or c["estado"] != "publicable" or not c.get("youtube_id") or c["youtube_id"] == "PENDIENTE": return ""
+    dur = c.get("duracion", "")
+    return (f'<h2 style="margin-top:36px">Míralo en el caso completo{f" ({e(dur)} min)" if dur else ""}</h2>'
+            f'<div class="video-prompt">{G.video(c["youtube_id"], c["miniatura"], c["titulo"], dur)}</div>'
+            f'<p class="muted peq" style="margin-top:10px">Caso {c["n"]} · <a href="/casos/{c["slug"]}/">{e(c["titulo"])}</a>: el caso entero, con la plantilla y el descargable.</p>')
 
 def relacionados(p):
     mismos = [q for q in P if q is not p and ((p["caso"] and q["caso"] == p["caso"]) or (p["conector"] and q["conector"] == p["conector"]))]
@@ -98,6 +110,7 @@ def pag_prompt(p):
 <h2>El prompt</h2><p class="muted">Copia, cambia lo que va entre corchetes amarillos y pégalo en tu asistente de IA.</p>
 <div class="prompt" id="prompt">{plantilla_html(p['plantilla'])}</div><button class="btn btn-s btn-peq copiar" type="button" data-copiar="prompt" hidden>Copiar el prompt</button>
 {f'<p class="nota-prompt">{e(p["nota"])}</p>' if p["nota"] else ""}
+{video_caso(p)}
 <h2 style="margin-top:36px">Consejos</h2><div class="caja"><ol class="pasos">{"".join(f"<li><span>{e(c)}</span></li>" for c in consejos)}</ol></div>
 {ejemplo}
 <h2 style="margin-top:36px">Siguientes prompts</h2><div class="rejilla rejilla-prompts">{"".join(tarjeta_p(q) for q in relacionados(p))}</div>

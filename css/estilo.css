@@ -231,3 +231,5 @@ summary{cursor:pointer;font-weight:600}
 
 /* SEO · enlazado interno: «Sigue practicando» en las páginas de caso */
 .relacionados{padding:40px 0 48px}.relacionados h2{margin-bottom:18px}
+/* vídeo del caso dentro de la ficha de prompt: botón centrado (la esquina tapa el remate de la miniatura v3) */
+.video-prompt .video button{place-items:center}
