@@ -208,3 +208,23 @@ summary{cursor:pointer;font-weight:600}
 .ilus .ej{display:none}.ilus .ej.activo{display:block;animation:ejin .45s ease}@keyframes ejin{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.ilus .ej.activo{animation:none}}
 .ilus .tag-ej{display:inline-block;font:700 .72rem/1 Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;background:#FFC531;color:#16202A;border-radius:999px;padding:.3rem .65rem;margin-bottom:.55rem}.ej-nav{display:flex;gap:.45rem;align-items:center;justify-content:center;margin-top:.9rem}.ej-dot{width:12px;height:12px;border-radius:999px;border:2px solid #16202A;background:#fff;cursor:pointer;padding:0;transition:width .25s,background .25s}.ej-dot.activo{width:30px;background:#1F8A4C;border-color:#1F8A4C}.ej-dot:focus-visible{outline:3px solid #FFC531;outline-offset:2px}.ej-cuenta{font:600 .8rem Inter,system-ui,sans-serif;color:#4B5563;margin-left:.35rem}.ej-barra{height:4px;background:#E5E7EB;border-radius:4px;overflow:hidden;margin-top:.6rem}.ej-barra i{display:block;height:100%;width:0;background:#FFC531}.ej-barra i.corre{animation:ejbarra 6s linear forwards}@keyframes ejbarra{to{width:100%}}.ilus:hover .ej-barra i{animation-play-state:paused}@media (prefers-reduced-motion:reduce){.ej-barra{display:none}.ej-dot{transition:none}}
 .casilla.avisame{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}.casilla.avisame:hover{text-decoration:underline}.casilla.avisame:focus-visible{outline:3px solid #FFC531;outline-offset:2px;border-radius:4px}.tarjeta.pronto .examen .casilla.avisame.marcada::before{background:#1F8A4C;border-color:#1F8A4C;color:#fff;content:"✓";display:inline-flex;align-items:center;justify-content:center;font-size:.7em}.aviso-modal{position:fixed;inset:0;background:rgba(22,32,42,.55);display:flex;align-items:center;justify-content:center;z-index:1000;padding:1rem}.aviso-modal[hidden]{display:none}.aviso-caja{position:relative;background:#fff;border:3px solid #16202A;border-radius:14px;box-shadow:8px 8px 0 #16202A;max-width:440px;width:100%;padding:1.6rem 1.5rem 1.4rem;text-align:center;animation:ejin .3s ease}.aviso-caja h3{margin:.4rem 0 .5rem}.aviso-caja .btn{margin-top:.6rem}.aviso-placa{width:56px;height:56px;margin:0 auto;border-radius:10px;background:#1F8A4C;border:3px solid #fff;outline:3px solid #1F8A4C;color:#fff;font:800 2rem/50px "Bricolage Grotesque",sans-serif}.aviso-cerrar{position:absolute;top:.4rem;right:.6rem;background:none;border:0;font-size:1.6rem;cursor:pointer;color:#16202A}@media (prefers-reduced-motion:reduce){.aviso-caja{animation:none}}
+/* ===================== Biblioteca de prompts y página del Pack (borrador, 02/12/2026) ===================== */
+.borrador{background:#FFF3CF;color:var(--tinta);border:2px dashed var(--rojo);border-radius:12px;padding:10px 14px;margin:18px 0;font-size:.92rem}
+.peq{font-size:.86rem}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.filtros a{font:600 .95rem var(--f-txt);color:var(--tx);text-decoration:none;padding:7px 14px;border-radius:999px;border:2px solid var(--bd);background:var(--card)}
+.filtros a:hover{border-color:var(--verde)}
+.filtros a[aria-current="page"]{background:var(--amarillo);color:var(--tinta);border-color:var(--tinta);box-shadow:3px 3px 0 var(--tinta)}
+.chip-grande{font-size:.95rem;padding:6px 14px;text-decoration:none;border:2px solid var(--tinta)}
+.tarjeta-prompt .cuerpo h3{font-size:1.1rem}
+@media (min-width:1600px){.rejilla-2{grid-template-columns:repeat(2,1fr)}}
+.mini-caso{display:block;text-decoration:none;color:var(--tx);font-weight:600}
+.mini-caso img{border:2px solid var(--tinta);border-radius:12px;margin-bottom:8px}
+.recomendacion{border-color:var(--verde-cl)}
+.nota-prompt{margin-top:14px;background:var(--suave);border-left:4px solid var(--verde);padding:8px 12px;border-radius:6px;font-size:.95rem}
+.pack-hero{border:3px solid var(--tinta);border-radius:24px;margin:8px 0 36px;padding:32px clamp(18px,4vw,48px)}
+.pack-hero .cont-int{display:grid;gap:28px;align-items:center}
+@media (min-width:900px){.pack-hero .cont-int{grid-template-columns:1.1fr .9fr}}
+.pack-portada{border:3px solid var(--tinta);border-radius:18px;box-shadow:10px 10px 0 var(--tinta);transform:rotate(1.5deg)}
+.form-beehiiv{width:100%;max-width:520px;height:320px;border:0}
+.dos-col .rejilla-prompts{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}

@@ -88,10 +88,18 @@ def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld
 <script src="/js/web.js?v={VER}" defer></script>
 <div class="aviso-modal" id="avisoModal" role="dialog" aria-modal="true" aria-labelledby="avisoTit" hidden><div class="aviso-caja"><button type="button" class="aviso-cerrar" aria-label="Cerrar">×</button><div class="aviso-placa" aria-hidden="true">L</div><h3 id="avisoTit">¡Apuntado en tu cuaderno de prácticas!</h3><p>El <strong id="avisoCaso">caso</strong> está en preparación. ¿Te avisamos cuando salga?</p><p class="muted">Un correo por semana con el caso nuevo y un prompt para copiar. Y de regalo, «Los 10 prompts de supervivencia».</p><a class="btn btn-p" id="avisoBtn" href="{D['newsletter']}" target="_blank" rel="noopener">Sí, avisadme</a> <button type="button" class="btn btn-s aviso-no">Ahora no</button></div></div></body></html>"""
 
+# Biblioteca de prompts y página del Pack (generar_biblioteca.py): en menú y sitemap solo si no son borrador
+_leer = lambda f: json.loads((WEB / f).read_text(encoding="utf-8")) if (WEB / f).exists() else {}
+_BIB, _PACK = _leer("prompts.json"), _leer("pack.json")
+BIBLIOTECA_PUBLICA = bool(_BIB) and _BIB.get("estado") != "borrador"
+PACK_PUBLICO = bool(_PACK) and _PACK.get("estado") != "borrador"
+
 def menu(ruta):
     """Enlaces del menú con el activo marcado (aria-current)."""
-    activo = "casos" if ruta.startswith("/casos/") else {"/": "inicio", "/niveles.html": "niveles", "/sobre.html": "sobre"}.get(ruta, "")
-    items = [("inicio", "/", "Inicio"), ("niveles", "/niveles.html", "Niveles"), ("casos", "/#casos", "Casos"), ("sobre", "/sobre.html", "Quiénes somos")]
+    activo = "casos" if ruta.startswith("/casos/") else "prompts" if ruta.startswith("/prompts/") else {"/": "inicio", "/niveles.html": "niveles", "/sobre.html": "sobre"}.get(ruta, "")
+    items = [("inicio", "/", "Inicio"), ("niveles", "/niveles.html", "Niveles"), ("casos", "/#casos", "Casos")]
+    if BIBLIOTECA_PUBLICA: items.append(("prompts", "/prompts/", "Prompts"))
+    items.append(("sobre", "/sobre.html", "Quiénes somos"))
     return "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == activo else ""}>{txt}</a>' for k, h, txt in items)
 
 def video(vid, miniatura, titulo, dur="", ancho=1280):
@@ -253,7 +261,11 @@ def simples():
         f'<section class="hero"><div class="cont"><div><span class="etiqueta">ERROR 404</span><h1>Esta página se ha <span class="verde">calado</span></h1><p class="lead">Pasa hasta con la L puesta. Vuelve al inicio y elige un caso.</p><div class="ctas"><a class="btn btn-p" href="/">Ir al inicio</a><a class="btn btn-s" href="/niveles.html">Ver los niveles</a></div></div></div></section>', indexar=False))
 
 def tecnicos():
-    urls = ["/", "/niveles.html", "/sobre.html"] + [url_caso(c) for c in publicables] + ["/aviso-legal.html", "/privacidad.html", "/cookies.html"]
+    urls = ["/", "/niveles.html", "/sobre.html"] + [url_caso(c) for c in publicables]
+    if BIBLIOTECA_PUBLICA:
+        urls += ["/prompts/", "/prompts/casa/", "/prompts/trabajo/", "/prompts/conectores/"] + [f"/prompts/conectores/{c['id']}/" for c in _BIB["conectores"]]               + [f"/prompts/{p['slug']}/" for p in _BIB["prompts"]]
+    if PACK_PUBLICO: urls.append("/pack/")
+    urls += ["/aviso-legal.html", "/privacidad.html", "/cookies.html"]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{SITIO}{u}</loc><lastmod>{HOY}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     escribe("sitemap.xml", sm)

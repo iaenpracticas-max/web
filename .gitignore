@@ -1,2 +1,3 @@
 _capturas/
 *.tmp
+_build/__pycache__/

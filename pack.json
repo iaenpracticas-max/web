@@ -1,0 +1,41 @@
+{
+ "estado": "publicable",
+ "nota": "Lista de espera del Pack de plantillas (IN-04). Aprobada por Dani (IN-20, 03/12): promete «precio especial de lanzamiento» a la lista (sin cifra hasta IN-05). beehiiv_embed vacío = aún no existe el formulario con etiqueta propia (IN-40); mientras, el botón va a la suscripción general con UTM.",
+ "titulo": "Con la L puesta: 21 plantillas de IA para el trabajo y la casa",
+ "subtitulo": "Copia, rellena los huecos y listo. Apúntate a la lista de espera: te avisamos el primer día y con un precio especial de lanzamiento, solo para la lista.",
+ "portada": "ingresos/pack_plantillas/portada_gumroad.png",
+ "beehiiv_embed": "",
+ "alta_provisional": "https://iaenpracticas.beehiiv.com/subscribe?utm_source=web&utm_medium=pagina_pack&utm_campaign=lista_pack",
+ "letra_pequena": "Apuntarte es gratis y no te compromete a comprar. Un correo cuando salga el pack; puedes darte de baja cuando quieras.",
+ "incluye": [
+  "21 plantillas listas para copiar, una por página: escribir sin sudar, organizarte, entender documentos y conectar tus aplicaciones.",
+  "45 variantes para adaptar cada plantilla a otras situaciones (subir un precio, decir que no, pedir más plazo…).",
+  "Un ejemplo relleno en cada plantilla, con personas inventadas, para ver cómo queda.",
+  "Qué suele salir y qué revisar antes de usarlo, en una lista de casillas.",
+  "4 chuletas: qué datos tapar, tu ficha de contexto, 20 frases para pedir cambios y la revisión antes de enviar.",
+  "PDF para imprimir o leer en pantalla y las mismas plantillas en Word (.docx) y texto (.txt) para editarlas."
+ ],
+ "para_quien": "Para quien nunca ha usado la IA o la usa poco y le da respeto; para el día a día en el trabajo (correos, reuniones, documentos) y en casa (comidas, compras, papeles, el grupo de vecinos). Si ya escribes tus propios prompts largos o automatizas flujos, se te quedará corto.",
+ "faq": [
+  [
+   "¿Cuándo sale y cuánto cuesta?",
+   "Muy pronto. Las personas de la lista de espera se enteran las primeras y tienen un precio especial de lanzamiento solo para ellas."
+  ],
+  [
+   "¿Es lo mismo que lo gratis de la web?",
+   "No. En la web tienes la plantilla de cada caso. En el pack van 21 plantillas con 45 variantes, ejemplos rellenos, listas de revisión y cuatro chuletas, todo junto y en formatos editables."
+  ],
+  [
+   "¿Necesito saber de tecnología?",
+   "No. Si sabes rellenar un formulario, sabes usar el pack: copias, cambias lo que va entre corchetes y pegas."
+  ],
+  [
+   "¿Con qué asistente de IA funciona?",
+   "Son textos normales y sirven con cualquier asistente parecido. Las plantillas de «conecta tus aplicaciones» necesitan un asistente que pueda conectarse a tu correo, calendario o documentos."
+  ],
+  [
+   "¿Qué hacéis con mi correo?",
+   "Lo guarda beehiiv, la plataforma de la newsletter, solo para avisarte del pack y, si quieres, enviarte la newsletter. Te puedes dar de baja en cualquier momento. Más detalles en la política de privacidad."
+  ]
+ ]
+}
