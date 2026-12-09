@@ -4,7 +4,7 @@ Publicar un caso nuevo = completar su entrada en casos.json (estado "publicable"
     python web/_build/generar.py
 Genera: index.html, niveles.html, sobre.html, aviso-legal.html, privacidad.html, cookies.html, 404.html,
 casos/<slug>/index.html, sitemap.xml, robots.txt y CNAME."""
-import html, json, os, re
+import html, json, os, re, sys
 from datetime import date
 from pathlib import Path
 
@@ -302,5 +302,10 @@ def tecnicos():
 if __name__ == "__main__":
     portada(); simples()
     for c in publicables: pag_caso(c)
+    try:   # pieza enlazable en borrador (noindex, fuera de menú y sitemap); opcional: generar.py funciona sin ella
+        import guia_datos
+    except ImportError:
+        guia_datos = None
+    if guia_datos: guia_datos.construir(sys.modules[__name__])
     tecnicos()
     print("web generada:", len(publicables), "caso(s) publicable(s) ·", sum(1 for _ in WEB.rglob("*.html")), "páginas HTML")

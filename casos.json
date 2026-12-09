@@ -222,15 +222,41 @@
    "personaje": "Javi quiere pedir el viernes para ir a una boda.",
    "aprende": "Ajustar el tono pidiendo varias versiones (formal, cercano, breve).",
    "gag": "La primera versión parece una carta al Rey.",
-   "estado": "proximamente",
-   "youtube_id": "",
-   "miniatura": "",
-   "duracion": "",
-   "resumen": "",
-   "prompt": "",
-   "plantilla": "",
+   "estado": "publicable",
+   "youtube_id": "qc7u2APfzQY",
+   "miniatura": "caso5",
+   "duracion": "3:04",
+   "resumen": "Javi (personaje ficticio) trabaja en el almacén de una empresa de embalajes y necesita el viernes libre para la boda de su prima. Lleva media hora con tres líneas: o suena seco o parece una carta al Rey. Le pedimos a una IA (en este caso, Claude) el mismo mensaje en tres tonos (formal, cercano y muy breve para el chat del trabajo), elegimos el que encaja con su jefa y le pedimos un ajuste para que suene menos rígido.",
+   "prompt": "Trabajo en el almacén de una empresa de embalajes. Tengo que pedirle a mi jefa, Rosa, el viernes 11 libre para ir a la boda de mi prima en otra ciudad. Nos llevamos bien, pero ella es bastante formal por escrito. Puedo dejar preparados los pedidos del viernes el jueves por la tarde y me quedan días de vacaciones. Escríbeme el mensaje en tres versiones: una formal, una cercana y una muy breve para el chat del trabajo. Máximo 80 palabras cada una.",
+   "plantilla": "Trabajo en [dónde trabajas]. Tengo que pedirle a [a quién] [qué pides] para [por qué]. Nos llevamos [cómo es la relación] y por escrito es [cómo escribe esa persona]. A cambio puedo [qué ofreces o dejas resuelto]. Escríbeme el mensaje en tres versiones: una formal, una cercana y una muy breve para [canal: correo, chat…]. Máximo [nº] palabras cada una.",
    "descargable": "",
-   "fecha": ""
+   "fecha": "2026-12-03",
+   "youtube_id_privado": "qc7u2APfzQY",
+   "pasos": [
+    "Di a quién escribes y cómo es esa persona por escrito.",
+    "Explica qué pides y por qué, en una frase.",
+    "Cuenta qué dejas resuelto o qué ofreces a cambio.",
+    "Pide varias versiones, cada una con un tono distinto.",
+    "Elige la que encaja con esa persona y con el canal (correo o chat).",
+    "Pide un ajuste si suena rígida y revisa fecha y detalles antes de enviar."
+   ],
+   "faq": [
+    [
+     "¿Por qué pedir tres versiones y no una?",
+     "Porque el tono es lo difícil. Viendo tres a la vez eliges en segundos la que suena a ti y a tu jefe o jefa, en lugar de reescribir una que no te convence."
+    ],
+    [
+     "¿Le cuento a la IA datos de mi empresa?",
+     "No hace falta: basta con el tipo de trabajo, a quién escribes y qué pides. Nombres de clientes, datos internos o de compañeros, mejor fuera."
+    ],
+    [
+     "¿Sirve para otras peticiones?",
+     "Sí: un cambio de turno, teletrabajar un día, adelantar unas vacaciones o, si te atreves, un aumento. Cambia los huecos de la plantilla."
+    ]
+   ],
+   "descripcion": "¿Tienes que pedir algo por escrito en el trabajo y no te sale el tono? Te enseño a pedirle a una IA (en este caso, Claude) el mismo mensaje en tres tonos, elegir uno y ajustarlo para que suene a ti. Sin tecnicismos.",
+   "titulo_seo": "Cómo pedir un día libre por escrito sin sonar raro",
+   "desc_seo": "Pide a una IA tu mensaje para pedir un día libre en tres tonos (formal, cercano y breve), elige uno y ajústalo para que suene a ti. Para principiantes."
   },
   {
    "n": 6,
