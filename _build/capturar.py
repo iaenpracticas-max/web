@@ -42,7 +42,7 @@ def desborde(url, ancho):
     i = dom.find('data-r="'); return json.loads(dom[i + 8: dom.find('"', i + 8 + 1) + 0].replace("&quot;", '"')) if i >= 0 else None
 
 if "--desborde" in args:
-    for pag in ("/", "/niveles.html", "/sobre.html", "/casos/como-escribir-un-correo-con-ia/"):
+    for pag in ("/", "/niveles.html", "/sobre.html", "/casos/como-escribir-un-correo-con-ia/", "/datos-que-no-pegar-en-una-ia/", "/casos/entender-la-factura-de-la-luz-con-ia/"):
         for a in (390, 768, 1366):
             print(pag, a, desborde(base + pag, a))
     sys.exit()

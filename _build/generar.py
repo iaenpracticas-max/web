@@ -81,7 +81,7 @@ def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld
 </div></header>
 <main id="contenido">{cuerpo}</main>
 <footer class="pie"><div class="cont">
-<nav aria-label="Legal y enlaces"><a href="/">Inicio</a><a href="/niveles.html">Niveles</a><a href="/sobre.html">Quiénes somos</a><a href="{D['youtube']}" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@iaenpracticas" rel="noopener">TikTok</a><a href="{D['newsletter']}" rel="noopener">Newsletter</a><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav>
+<nav aria-label="Legal y enlaces"><a href="/">Inicio</a><a href="/niveles.html">Niveles</a><a href="/sobre.html">Quiénes somos</a><a href="{D['youtube']}" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@iaenpracticas" rel="noopener">TikTok</a><a href="{D['newsletter']}" rel="noopener">Newsletter</a>{'<a href="/datos-que-no-pegar-en-una-ia/">Datos que no pegar en una IA</a>' if GUIA_PUBLICA else ''}<a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav>
 <p class="aviso">{AVISO} Las personas y empresas de los casos son ficticias; las respuestas de la IA son reales y se muestran en una interfaz propia (recreación).</p>
 <p>© <span class="anio">{date.today().year}</span> IA en Prácticas · IA para principiantes</p>
 </div></footer>
@@ -92,6 +92,14 @@ def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld
 # Biblioteca de prompts y página del Pack (generar_biblioteca.py): en menú y sitemap solo si no son borrador
 _leer = lambda f: json.loads((WEB / f).read_text(encoding="utf-8")) if (WEB / f).exists() else {}
 _BIB, _PACK = _leer("prompts.json"), _leer("pack.json")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    import guia_datos as _GUIA
+    GUIA_PUBLICA = _GUIA.ESTADO != "borrador"
+except ImportError:
+    _GUIA, GUIA_PUBLICA = None, False
+CAJA_GUIA = ('<div class="caja"><h3>Antes de pegar nada</h3><p>Qué datos no conviene pegar nunca en una IA y cómo taparlos en un minuto.</p>'
+             '<a class="btn btn-s btn-peq" href="/datos-que-no-pegar-en-una-ia/">Leer la guía</a></div>')
 BIBLIOTECA_PUBLICA = bool(_BIB) and _BIB.get("estado") != "borrador"
 PACK_PUBLICO = bool(_PACK) and _PACK.get("estado") != "borrador"
 
@@ -227,7 +235,7 @@ def pag_caso(c):
 </div><aside>
 <div class="caja"><h3>Tu plantilla</h3><div class="prompt" id="prompt-plantilla">{plantilla}</div><button class="btn btn-s btn-peq copiar" type="button" data-copiar="prompt-plantilla" hidden>Copiar la plantilla</button></div>
 {f'''<div class="caja"><h3>Descargable gratis</h3><p>«{e(c['descargable']['titulo'])}»: la guía con la plantilla, ejemplos y qué revisar antes de enviar.</p><a class="btn btn-p btn-peq" href="/{c['descargable']['pdf']}" download>Descargar PDF</a></div>''' if c.get('descargable') else ''}
-<div class="caja"><h3>¿Te ha servido?</h3><p>Cada semana, un caso nuevo en tu correo.</p><a class="btn btn-s btn-peq" href="{D['newsletter']}" rel="noopener">Apúntate</a></div>
+{CAJA_GUIA if GUIA_PUBLICA and c['n'] in (3, 9, 10) else ''}<div class="caja"><h3>¿Te ha servido?</h3><p>Cada semana, un caso nuevo en tu correo.</p><a class="btn btn-s btn-peq" href="{D['newsletter']}" rel="noopener">Apúntate</a></div>
 </aside></div>{relacionados(c)}</div>{CARRETERA}{NEWS}"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITIO + "/"},
@@ -291,6 +299,7 @@ def tecnicos():
         fb = _BIB.get("fecha") or ultimo
         urls += [(u, fb) for u in ["/prompts/", "/prompts/casa/", "/prompts/trabajo/", "/prompts/conectores/"] + [f"/prompts/conectores/{c['id']}/" for c in _BIB["conectores"]] + [f"/prompts/{p['slug']}/" for p in _BIB["prompts"]]]
     if PACK_PUBLICO: urls.append(("/pack/", _PACK.get("fecha") or ultimo))
+    if GUIA_PUBLICA: urls.append((_GUIA.RUTA, _GUIA.FECHA))
     urls += [("/aviso-legal.html", LEGAL_FECHA), ("/privacidad.html", LEGAL_FECHA), ("/cookies.html", LEGAL_FECHA)]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{SITIO}{u}</loc><lastmod>{f}</lastmod></url>\n" for u, f in urls) + "</urlset>\n"
@@ -302,10 +311,6 @@ def tecnicos():
 if __name__ == "__main__":
     portada(); simples()
     for c in publicables: pag_caso(c)
-    try:   # pieza enlazable en borrador (noindex, fuera de menú y sitemap); opcional: generar.py funciona sin ella
-        import guia_datos
-    except ImportError:
-        guia_datos = None
-    if guia_datos: guia_datos.construir(sys.modules[__name__])
+    if _GUIA: _GUIA.construir(sys.modules[__name__])   # guía «datos que no pegar» (en sitemap y pie solo si es publicable)
     tecnicos()
     print("web generada:", len(publicables), "caso(s) publicable(s) ·", sum(1 for _ in WEB.rglob("*.html")), "páginas HTML")

@@ -114,7 +114,7 @@ def pag_prompt(p):
 <h2 style="margin-top:36px">Consejos</h2><div class="caja"><ol class="pasos">{"".join(f"<li><span>{e(c)}</span></li>" for c in consejos)}</ol></div>
 {ejemplo}
 <h2 style="margin-top:36px">Siguientes prompts</h2><div class="rejilla rejilla-prompts">{"".join(tarjeta_p(q) for q in relacionados(p))}</div>
-</div><aside>{caja_video(p)}{caja_afiliado(CON[p["conector"]]) if p["conector"] else ""}{caja_news()}</aside></div></div>"""
+</div><aside>{caja_video(p)}{caja_afiliado(CON[p["conector"]]) if p["conector"] else ""}{G.CAJA_GUIA if getattr(G, "GUIA_PUBLICA", False) else ""}{caja_news()}</aside></div></div>"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Inicio", "item": G.SITIO + "/"},
         {"@type": "ListItem", "position": 2, "name": "Prompts", "item": G.SITIO + "/prompts/"},
