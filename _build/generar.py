@@ -80,11 +80,11 @@ def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld
 <header class="cab"><div class="cont">
 <a class="marca" href="/" aria-label="IA en Prácticas, inicio">{LOGO}<span>IA en Prácticas</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
-<nav class="nav" id="menu" aria-label="Principal">{menu(ruta)}<a class="btn btn-s btn-peq" href="{D['newsletter']}" rel="noopener">Newsletter</a></nav>
+<nav class="nav" id="menu" aria-label="Principal">{menu(ruta)}<a class="btn btn-s btn-peq" href="{sus('menu')}" rel="noopener">Newsletter</a></nav>
 </div></header>
 <main id="contenido">{cuerpo}</main>
 <footer class="pie"><div class="cont">
-<nav aria-label="Legal y enlaces"><a href="/">Inicio</a><a href="/niveles.html">Niveles</a>{'<a href="/casos/">Casos</a><a href="/conectores/">Conectores</a><a href="/cortos/">Cortos</a>' if _SEC else ''}<a href="/sobre.html">Quiénes somos</a><a href="{D['youtube']}" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@iaenpracticas" rel="noopener">TikTok</a><a href="{D['newsletter']}" rel="noopener">Newsletter</a>{'<a href="/datos-que-no-pegar-en-una-ia/">Datos que no pegar en una IA</a>' if GUIA_PUBLICA else ''}<a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a><a class="pref-cookies" href="/cookies.html#preferencias">Preferencias de cookies</a></nav>
+<nav aria-label="Legal y enlaces"><a href="/">Inicio</a><a href="/niveles.html">Niveles</a>{'<a href="/casos/">Casos</a><a href="/conectores/">Conectores</a><a href="/cortos/">Cortos</a>' if _SEC else ''}<a href="/sobre.html">Quiénes somos</a><a href="{D['youtube']}" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@iaenpracticas" rel="noopener">TikTok</a><a href="{sus('pie')}" rel="noopener">Newsletter</a>{'<a href="/datos-que-no-pegar-en-una-ia/">Datos que no pegar en una IA</a>' if GUIA_PUBLICA else ''}<a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a><a class="pref-cookies" href="/cookies.html#preferencias">Preferencias de cookies</a></nav>
 <p class="aviso">{AVISO} Las personas y empresas de los casos son ficticias; las respuestas de la IA son reales y se muestran en una interfaz propia (recreación).</p>
 <p>© <span class="anio">{date.today().year}</span> IA en Prácticas · IA para principiantes</p>
 </div></footer>
@@ -168,9 +168,19 @@ def bloque_niveles():
     s += f'<div class="nivel trompos" id="iniciados">{ROMBO}<div class="num">NIVEL TROMPOS · PRÓXIMAMENTE</div><h3>Para iniciados</h3><p class="muted">Automatismos completos para quien ya pilota: conectores, recetas guardadas, herramientas extra. Llegará en los próximos meses.</p><p class="nota" style="font-size:1.4rem">¿sin L? sube</p></div></div>'
     return s
 
+def sus(medio, campana=""):
+    """Enlace de suscripción con UTM (utm_source=web, como la casilla «Avísame»): permite ver en beehiiv qué bloque trae altas."""
+    return f"{D['newsletter']}?utm_source=web&utm_medium={medio}" + (f"&utm_campaign={campana}" if campana else "")
+
+def franja_news(campana, titulo="Un caso nuevo cada semana en tu correo",
+                texto="Gratis y sin spam. De regalo, «Los 10 prompts de supervivencia», listos para copiar.", medio="franja"):
+    """Franja de suscripción compacta, visible sin bajar hasta el final (noche3, 15/12/2026)."""
+    return (f'<div class="franja-news">{ICO["regalo_b"]}<div><b>{e(titulo)}</b><span>{e(texto)}</span></div>'
+            f'<a class="btn btn-p btn-peq" href="{sus(medio, campana)}" rel="noopener">Apúntate gratis</a></div>')
+
 NEWS = f"""<section><div class="cont"><div class="news">{ICO['regalo_b']}
 <div><h2>Llévate los 10 prompts de supervivencia</h2><p>Apúntate a la newsletter: un caso nuevo cada semana y una chuleta de regalo con los 10 encargos más útiles, listos para copiar. Sin spam: bastante tenemos con los correos que ya escribimos.</p></div>
-<a class="btn btn-p" href="{D['newsletter']}" rel="noopener">Apúntate gratis</a></div></div></section>"""
+<a class="btn btn-p" href="{sus('bloque_final')}" rel="noopener">Apúntate gratis</a></div></div></section>"""
 
 # ---------------- portada ----------------
 def portada():
@@ -181,7 +191,7 @@ def portada():
 <h1>IA para tu <span class="verde">día a día</span>, sin saber nada de tecnología</h1>
 <p class="lead">Casos reales del trabajo y de casa, resueltos con inteligencia artificial paso a paso. Si sabes escribir un mensaje, vas sobrado.</p>
 <div class="ctas"><a class="btn btn-p" href="{url_caso(c1) if c1 else '#casos'}">{ICO['play'].replace('fill="#fff"', 'fill="#fff" width="18"')} Ver el primer caso</a>
-<a class="btn btn-s" href="{D['newsletter']}" rel="noopener">Apúntate y llévate los 10 prompts</a></div></div>
+<a class="btn btn-s" href="{sus('portada')}" rel="noopener">Apúntate y llévate los 10 prompts</a></div></div>
 <div class="ilus" role="region" aria-roledescription="carrusel" aria-label="Ejemplos de lo que aprenderás"><div class="chat"><div class="ej activo"><span class="tag-ej">En el trabajo</span><div class="u">Mira mi correo y mi calendario y prepárame la semana.</div><div class="r"><div class="av">IA</div><div style="flex:1"><div class="hecho">✓ 3 reuniones recolocadas, sin choques</div><div class="hecho">✓ 5 correos urgentes, con respuesta en borrador</div><div class="hecho">✓ Plan día a día, con huecos para ti</div></div></div></div><div class="ej"><span class="tag-ej">En el trabajo</span><div class="u">Tengo 200 respuestas de la encuesta de clientes: ¿qué nos dicen y cómo se lo cuento al jefe?</div><div class="r"><div class="av">IA</div><div style="flex:1"><div class="hecho">✓ Las 3 quejas que más se repiten</div><div class="hecho">✓ Tabla y gráficos en Excel</div><div class="hecho">✓ Presentación de 8 diapositivas, lista</div></div></div></div><div class="ej"><span class="tag-ej">En casa</span><div class="u">Organiza el cumpleaños de Lucía: 15 niños, sábado por la tarde, 150 € como mucho.</div><div class="r"><div class="av">IA</div><div style="flex:1"><div class="hecho">✓ Invitación lista para el grupo de padres</div><div class="hecho">✓ Lista de compra con precios: 138 €</div><div class="hecho">✓ Horario de juegos, de 17:00 a 19:30</div></div></div></div><div class="ej-nav" role="tablist" aria-label="Elige un ejemplo"><button type="button" class="ej-dot activo" role="tab" aria-selected="true" aria-label="Ejemplo 1: preparar la semana"></button><button type="button" class="ej-dot" role="tab" aria-selected="false" aria-label="Ejemplo 2: analizar una encuesta"></button><button type="button" class="ej-dot" role="tab" aria-selected="false" aria-label="Ejemplo 3: organizar un cumpleaños"></button><span class="ej-cuenta" aria-live="polite">1 / 3</span></div><div class="ej-barra" aria-hidden="true"><i></i></div></div>
 <img class="placa" src="/img/logo.svg" width="128" height="100" alt=""><span class="nota">con la L puesta</span></div>
 </div></section>"""
@@ -239,6 +249,7 @@ def pag_caso(c):
 <header class="caso-cab"><div class="chips" style="margin-bottom:12px">{chips(c)}</div><h1>{e(c['titulo'])}</h1><p class="lead muted" style="font-size:1.15rem;max-width:40em">{e(c['descripcion'])}</p></header>
 <div class="dos-col"><div>
 {video(c['youtube_id'], c['miniatura'], c['titulo'], c.get('duracion', ''), principal=True)}
+{franja_news(f"caso-{c['n']}")}
 <h2 style="margin-top:40px">De qué va</h2><p>{e(c['resumen'])}</p>
 <h2>Paso a paso</h2><div class="caja"><ol class="pasos">{"".join(f"<li><span>{e(p)}</span></li>" for p in c.get('pasos', []))}</ol></div>
 <h2>El prompt del vídeo</h2><div class="prompt" id="prompt-video">{e(c['prompt'])}</div><button class="btn btn-s btn-peq copiar" type="button" data-copiar="prompt-video" hidden>Copiar el prompt</button>
@@ -247,7 +258,7 @@ def pag_caso(c):
 </div><aside>
 <div class="caja"><h3>Tu plantilla</h3><div class="prompt" id="prompt-plantilla">{plantilla}</div><button class="btn btn-s btn-peq copiar" type="button" data-copiar="prompt-plantilla" hidden>Copiar la plantilla</button></div>
 {f'''<div class="caja"><h3>Descargable gratis</h3><p>«{e(c['descargable']['titulo'])}»: {e(c['descargable'].get('texto', 'la guía con la plantilla, ejemplos y qué revisar antes de enviar.'))}</p><a class="btn btn-p btn-peq" href="/{c['descargable']['pdf']}" download>Descargar PDF</a></div>''' if c.get('descargable') else ''}
-{_SEC.caja_corto(sys.modules[__name__], c) if _SEC else ''}{CAJA_GUIA if GUIA_PUBLICA and c['n'] in (3, 9, 10) else ''}<div class="caja"><h3>¿Te ha servido?</h3><p>Cada semana, un caso nuevo en tu correo.</p><a class="btn btn-s btn-peq" href="{D['newsletter']}" rel="noopener">Apúntate</a></div>
+{_SEC.caja_corto(sys.modules[__name__], c) if _SEC else ''}{CAJA_GUIA if GUIA_PUBLICA and c['n'] in (3, 9, 10) else ''}<div class="caja"><h3>¿Te ha servido?</h3><p>Cada semana, un caso nuevo en tu correo.</p><a class="btn btn-s btn-peq" href="{sus('caja_lateral', f"caso-{c['n']}")}" rel="noopener">Apúntate</a></div>
 </aside></div>{relacionados(c)}</div>{CARRETERA}{NEWS}"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITIO + "/"},

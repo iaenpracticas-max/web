@@ -24,7 +24,7 @@ AF = {p["id"]: p for p in json.loads((WEB.parent / "ingresos" / "afiliados.json"
 P = B["prompts"]
 url_p = lambda p: f"/prompts/{p['slug']}/"
 TIPO = {"prompt": "Prompt del vídeo", "seguimiento": "Para seguir la conversación", "básico": "Básico", "intermedio": "Intermedio", "combo": "Combo"}
-NEWS_URL = D["newsletter"]
+NEWS_URL = D["newsletter"] + "?utm_source=web&utm_medium=biblioteca"
 
 def aviso_borrador(que="Esta página"):
     if not BORRADOR: return ""

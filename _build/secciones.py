@@ -140,6 +140,7 @@ def pag_cortos(G):
     cuerpo = (f'<section><div class="cont"><nav class="miga" aria-label="Ruta"><ol><li><a href="/">Inicio</a></li><li><a href="/casos/">Casos</a></li><li aria-current="page">Cortos</li></ol></nav>'
               f'<div class="cab-sec"><h1>Cortos</h1><p class="lead muted">Un minuto, una idea: los trucos de cada caso en vertical. El vídeo solo se carga cuando le das a reproducir. '
               f'¿Te sabe a poco? Cada corto lleva a su caso completo, con la plantilla gratis.</p></div>'
+              f'{G.franja_news("cortos", titulo="¿Te sabe a poco un minuto?", texto="Cada semana, un caso completo en tu correo, con el prompt y la plantilla. Gratis y con «Los 10 prompts de supervivencia» de regalo.")}'
               f'<div class="rejilla-cortos">{rej}</div>'
               f'<p class="muted" style="margin-top:24px">También en <a href="{G.D["youtube"]}/shorts" rel="noopener">YouTube</a> y <a href="https://www.tiktok.com/@iaenpracticas" rel="noopener">TikTok</a>.</p></div></section>'
               f'{G.CARRETERA}{G.NEWS}')
@@ -259,15 +260,16 @@ def pag_conector(G, c, cs):
 <div class="dos-col"><div>
 {G.video(c['youtube_id'], f"con{n}", tit_yt or h1, dur, principal=True)}
 <p class="muted peq" style="margin-top:10px">Las pantallas del vídeo son simulaciones propias con datos inventados: tu pantalla puede verse distinta. La disponibilidad del conector depende de tu plan y de tu país.</p>
+{G.franja_news(f"con-{n}", titulo="Te mandamos la ficha de este conector", texto="Pasos, permisos recomendados y los prompts del vídeo. Gratis con la newsletter: un caso nuevo cada semana.")}
 <h2 style="margin-top:36px">Para qué sirve</h2><p>{e(may(f.get('Qué hace', 'para que la IA trabaje con tus cosas de ' + nombre + ' sin copiar y pegar')))}.</p>
 {f'<h2>Cómo se conecta</h2><div class="caja"><ol class="pasos">{"".join(f"<li><span>{e(p)}</span></li>" for p in pasos)}</ol></div>' if pasos else ''}
 {f'<h2>Límites recomendados</h2><div class="caja"><ul class="limites">{"".join(f"<li>{e(p)}</li>" for p in permisos + seguridad)}</ul></div>' if permisos or seguridad else ''}
 {f'<h2>Prompts para copiar</h2><div class="caja"><ul class="lista-prompts">{lista_p}</ul><p style="margin:12px 0 0"><a class="btn btn-s btn-peq" href="/prompts/conectores/{c["id"]}/">Ver los prompts de {e(nombre)}</a></p></div>' if prompts else ''}
 </div><aside>
-{caja_corto_con(G, c)}<div class="caja"><h3>Ficha del conector</h3><p>Los pasos, los permisos recomendados y todos los prompts del vídeo en una ficha para tener a mano. Te llega gratis con la newsletter.</p><a class="btn btn-p btn-peq" href="{G.D['newsletter']}" rel="noopener">Quiero la ficha</a></div>
+{caja_corto_con(G, c)}<div class="caja"><h3>Ficha del conector</h3><p>Los pasos, los permisos recomendados y todos los prompts del vídeo en una ficha para tener a mano. Te llega gratis con la newsletter.</p><a class="btn btn-p btn-peq" href="{G.sus('ficha_conector', f"con-{n}")}" rel="noopener">Quiero la ficha</a></div>
 {caja_recomendacion(G, c)}
 {G.CAJA_GUIA if getattr(G, 'GUIA_PUBLICA', False) else ''}
-<div class="caja"><h3>¿Te ha servido?</h3><p>Cada semana, un caso nuevo en tu correo.</p><a class="btn btn-s btn-peq" href="{G.D['newsletter']}" rel="noopener">Apúntate</a></div>
+<div class="caja"><h3>¿Te ha servido?</h3><p>Cada semana, un caso nuevo en tu correo.</p><a class="btn btn-s btn-peq" href="{G.sus('caja_lateral', f"con-{n}")}" rel="noopener">Apúntate</a></div>
 </aside></div>{rels}</div>{G.CARRETERA}{G.NEWS}"""
     url = url_con(c)
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [

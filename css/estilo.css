@@ -272,3 +272,13 @@ aside .corto .video.vertical{max-width:240px}
 .tabla-cookies{overflow-x:auto}.tabla-cookies table{border-collapse:collapse;width:100%;font-size:.93rem}
 .tabla-cookies th,.tabla-cookies td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
 .tabla-cookies th{background:var(--suave)}
+/* franja de suscripción compacta (noche3, 15/12/2026): visible bajo el vídeo y arriba en /cortos/ */
+.franja-news{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 6px;padding:14px 18px;background:var(--amarillo);color:var(--tinta);border:3px solid var(--tinta);border-radius:16px;box-shadow:6px 6px 0 var(--tinta)}
+.franja-news svg{width:46px;height:46px;flex:none}
+.franja-news div{flex:1 1 260px;display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.franja-news b{font:800 1.12rem var(--f-tit)}
+.franja-news span{font-size:.95rem}
+.franja-news .btn-p{border-color:var(--tinta);box-shadow:4px 4px 0 var(--tinta);white-space:nowrap}
+.cab-sec + .franja-news{margin:0 0 28px}
+@media (max-width:519px){.franja-news .btn{width:100%;justify-content:center}}
+@media (prefers-color-scheme:dark){.franja-news{border-color:#000;box-shadow:6px 6px 0 #000}}

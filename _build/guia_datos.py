@@ -81,13 +81,14 @@ def construir(g):
 <div class="imprimible"><b style="font:800 1.3rem var(--f-tit)">Antes de pegar nada en una IA</b><ul>{lista}</ul>
 <p style="margin:0;font-size:.9rem">IA en Prácticas · iaenpracticas.com · IA para principiantes</p></div>
 <p class="no-print" style="margin-top:14px"><button class="btn btn-s btn-peq" type="button" onclick="window.print()">Imprimir la lista</button></p>
+<div class="no-print">{g.franja_news("guia_datos", titulo="Usa la IA sin regalar tus datos, cada semana", texto="Un caso práctico a la semana, con la plantilla lista para rellenar fuera del chat. Gratis, sin spam y con «Los 10 prompts de supervivencia» de regalo.")}</div>
 <h2>Practica sin datos reales</h2>
 <p>Dos casos del canal donde esta guía se nota en seguida:</p>
 <ul><li><a href="/casos/entender-la-factura-de-la-luz-con-ia/">Entender la factura de la luz con IA</a>: qué tapar antes de pegar la factura (CUPS, dirección, IBAN).</li>
 <li><a href="/casos/resumir-un-documento-largo-con-ia-para-principiantes/">Resumir un documento largo con IA</a>: cómo resumir sin pegar información confidencial del trabajo.</li></ul>
 <p>Y en la <a href="/prompts/">biblioteca de prompts</a>, todas las plantillas vienen con huecos [ASÍ] para que pongas tú los datos fuera del chat.</p>
 <h2>Preguntas frecuentes</h2>{faq}
-<p class="muted" style="margin-top:28px">Esta guía es divulgativa y no sustituye al asesoramiento legal ni a las normas de tu empresa.</p></div>"""
+<p class="muted" style="margin-top:28px">Esta guía es divulgativa y no sustituye al asesoramiento legal ni a las normas de tu empresa.</p></div>{g.CARRETERA}{g.NEWS}"""
     publica = ESTADO != "borrador"
     url = g.SITIO + RUTA
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": TITULO, "description": DESC, "inLanguage": "es", "datePublished": FECHA, "dateModified": FECHA,
