@@ -56,11 +56,14 @@ def caja_news(texto="Cada semana, un caso nuevo y su prompt listo para copiar. D
     return f'<div class="caja"><h3>¿Te ha servido?</h3><p>{texto}</p><a class="btn btn-s btn-peq" href="{NEWS_URL}" rel="noopener">Apúntate gratis</a></div>'
 
 def caja_afiliado(con):
+    """Caja del enlace de recomendación. Texto propio por conector en «afiliado_caja» ({titulo, texto, boton}); si no, el de Google Workspace."""
     pid = con.get("afiliado")
     if not pid or pid not in AF or not AF[pid].get("enlace") or "activo" not in AF[pid].get("estado", ""): return ""
-    return (f'<div class="caja recomendacion"><h3>¿Aún sin correo de empresa?</h3><p>Los conectores de {e(con["nombre"])} funcionan igual con una cuenta de '
-            f'Google Workspace (correo con tu dominio, Drive y Calendar de empresa).</p>'
-            f'<a class="btn btn-p btn-peq" href="{e(AF[pid]["enlace"])}" rel="sponsored noopener" target="_blank">Ver Google Workspace</a>'
+    cj = con.get("afiliado_caja") or {"titulo": "¿Aún sin correo de empresa?",
+                                      "texto": f'Los conectores de {con["nombre"]} funcionan igual con una cuenta de Google Workspace (correo con tu dominio, Drive y Calendar de empresa).',
+                                      "boton": "Ver Google Workspace"}
+    return (f'<div class="caja recomendacion"><h3>{e(cj["titulo"])}</h3><p>{e(cj["texto"])}</p>'
+            f'<a class="btn btn-p btn-peq" href="{e(AF[pid]["enlace"])}" rel="sponsored noopener" target="_blank">{e(cj["boton"])}</a>'
             f'<p class="muted peq">Enlace de recomendación: si contratas desde él, el canal puede recibir una comisión. A ti no te cuesta más.</p></div>')
 
 def caja_video(p):
