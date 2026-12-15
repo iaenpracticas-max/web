@@ -17,6 +17,8 @@ VER = __import__("time").strftime("%Y%m%d%H%M")
 AVISO = "Canal independiente, sin relación con Anthropic. Claude es una marca de Anthropic, PBC. Las demás marcas pertenecen a sus titulares."
 TITULAR = "Sabina Escola Ruiz"
 LEGAL_FECHA = "2026-12-01"   # cambiar solo cuando cambie el texto legal (antes: fecha de cada regeneración)
+COOKIES_FECHA = "2026-12-15"   # privacidad y cookies: alta de Google Analytics 4 con banner de consentimiento
+GA_ID = "G-HEE062PCVQ"
 PEND = lambda t: f'<span class="pendiente">[PENDIENTE: {e(t)}]</span>'
 
 def escribe(rel, texto):
@@ -74,6 +76,7 @@ def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld
 <script>document.documentElement.className+=' js'</script>
 </head><body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
+<section class="cookies" id="cookies" role="region" aria-labelledby="cookiesTit" hidden><p class="cookies-tit" id="cookiesTit">¿Nos dejas contar las visitas?</p><p class="cookies-txt">Si aceptas, usamos Google Analytics para saber cuánta gente visita la web, de forma agregada. Sin publicidad ni perfiles. Si rechazas, no se carga nada. <a href="/cookies.html">Política de cookies</a></p><div class="cookies-btns"><button type="button" class="cookies-btn" data-cookies="aceptar">Aceptar</button><button type="button" class="cookies-btn" data-cookies="rechazar">Rechazar</button></div></section>
 <header class="cab"><div class="cont">
 <a class="marca" href="/" aria-label="IA en Prácticas, inicio">{LOGO}<span>IA en Prácticas</span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
@@ -81,12 +84,13 @@ def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld
 </div></header>
 <main id="contenido">{cuerpo}</main>
 <footer class="pie"><div class="cont">
-<nav aria-label="Legal y enlaces"><a href="/">Inicio</a><a href="/niveles.html">Niveles</a>{'<a href="/casos/">Casos</a><a href="/conectores/">Conectores</a><a href="/cortos/">Cortos</a>' if _SEC else ''}<a href="/sobre.html">Quiénes somos</a><a href="{D['youtube']}" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@iaenpracticas" rel="noopener">TikTok</a><a href="{D['newsletter']}" rel="noopener">Newsletter</a>{'<a href="/datos-que-no-pegar-en-una-ia/">Datos que no pegar en una IA</a>' if GUIA_PUBLICA else ''}<a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav>
+<nav aria-label="Legal y enlaces"><a href="/">Inicio</a><a href="/niveles.html">Niveles</a>{'<a href="/casos/">Casos</a><a href="/conectores/">Conectores</a><a href="/cortos/">Cortos</a>' if _SEC else ''}<a href="/sobre.html">Quiénes somos</a><a href="{D['youtube']}" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@iaenpracticas" rel="noopener">TikTok</a><a href="{D['newsletter']}" rel="noopener">Newsletter</a>{'<a href="/datos-que-no-pegar-en-una-ia/">Datos que no pegar en una IA</a>' if GUIA_PUBLICA else ''}<a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a><a class="pref-cookies" href="/cookies.html#preferencias">Preferencias de cookies</a></nav>
 <p class="aviso">{AVISO} Las personas y empresas de los casos son ficticias; las respuestas de la IA son reales y se muestran en una interfaz propia (recreación).</p>
 <p>© <span class="anio">{date.today().year}</span> IA en Prácticas · IA para principiantes</p>
 </div></footer>
 <button class="arriba" type="button" aria-label="Volver arriba">{FLECHA}</button>
 <script src="/js/web.js?v={VER}" defer></script>
+<script src="/js/consentimiento.js?v={VER}" defer></script>
 <div class="aviso-modal" id="avisoModal" role="dialog" aria-modal="true" aria-labelledby="avisoTit" hidden><div class="aviso-caja"><button type="button" class="aviso-cerrar" aria-label="Cerrar">×</button><div class="aviso-placa" aria-hidden="true">L</div><h3 id="avisoTit">¡Apuntado en tu cuaderno de prácticas!</h3><p>El <strong id="avisoCaso">caso</strong> está en preparación. ¿Te avisamos cuando salga?</p><p class="muted">Un correo por semana con el caso nuevo y un prompt para copiar. Y de regalo, «Los 10 prompts de supervivencia».</p><a class="btn btn-p" id="avisoBtn" href="{D['newsletter']}" target="_blank" rel="noopener">Sí, avisadme</a> <button type="button" class="btn btn-s aviso-no">Ahora no</button></div></div></body></html>"""
 
 # Biblioteca de prompts y página del Pack (generar_biblioteca.py): en menú y sitemap solo si no son borrador
@@ -285,17 +289,37 @@ def simples():
 <h2>Responsabilidad</h2><p>Los contenidos tienen carácter informativo. Las respuestas de la IA mostradas son ejemplos reales de una fecha concreta y pueden variar. Revisa siempre lo que te devuelva una IA antes de usarlo.</p>
 <h2>Enlaces</h2><p>El sitio enlaza a YouTube y a beehiiv. No somos responsables de sus contenidos ni de sus políticas.</p>""")
     simple("/privacidad.html", "privacidad.html", "Política de privacidad · IA en Prácticas", "Cómo tratamos tus datos en iaenpracticas.com (RGPD).", "Política de privacidad", f"""
-<p>Esta web es informativa y no recoge datos personales por sí misma: no tiene formularios propios, no usa cookies propias ni herramientas de analítica.</p>
+<p>Esta web es informativa: no tiene formularios propios ni publicidad. Solo si lo aceptas en el aviso de cookies, mide las visitas con Google Analytics (ver abajo).</p>
 <h2>Responsable</h2><p><b>{TITULAR}</b> · contacto: <a href="mailto:iaenpracticas@gmail.com">iaenpracticas@gmail.com</a>.</p>
 <h2>Newsletter</h2><p>La suscripción se hace en <a href="{D['newsletter']}" rel="noopener">beehiiv</a>, que actúa como encargado del tratamiento. Al suscribirte, beehiiv trata tu correo electrónico para enviarte la newsletter. Base jurídica: tu consentimiento (art. 6.1.a RGPD), que puedes retirar en cualquier momento con el enlace «darse de baja» de cada correo. Los datos se conservan mientras sigas suscrito. beehiiv puede tratar datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD; consulta su política de privacidad.</p>
+<h2>Medición de visitas (Google Analytics 4)</h2><p><b>Qué es y para qué:</b> Google Analytics 4 es un servicio de Google que usamos únicamente para medir las visitas de forma agregada (cuántas personas entran, qué páginas leen, desde qué tipo de dispositivo y de dónde llegan) y así mejorar los contenidos. No lo usamos para publicidad ni para hacer perfiles: las señales de Google y la personalización de anuncios están desactivadas.</p>
+<p><b>Datos que se tratan:</b> identificadores en línea guardados en las cookies <code>_ga</code> y <code>_ga_{GA_ID.split("-", 1)[1]}</code>, páginas visitadas, fecha y hora, tipo de navegador y dispositivo, y ubicación aproximada (país o ciudad). Google Analytics 4 no registra ni guarda las direcciones IP.</p>
+<p><b>Base jurídica:</b> tu consentimiento (art. 6.1.a RGPD y art. 22.2 LSSI-CE). Sin tu «Aceptar», Analytics no se carga ni se envía nada a Google.</p>
+<p><b>Proveedor:</b> Google Ireland Limited (Gordon House, Barrow Street, Dublín 4, Irlanda), que actúa como encargado del tratamiento. Los datos pueden transferirse a Google LLC, en Estados Unidos, con las garantías del Marco de Privacidad de Datos UE-EE. UU. y las cláusulas contractuales tipo de la Comisión Europea.</p>
+<p><b>Conservación:</b> los datos de eventos se conservan en Google Analytics un máximo de 14 meses; las cookies duran lo indicado en la <a href="/cookies.html">política de cookies</a>.</p>
+<p><b>Retirar el consentimiento:</b> en cualquier momento, desde «Preferencias de cookies», al pie de todas las páginas. Si lo retiras, se borran las cookies de Analytics y deja de cargarse.</p>
 <h2>Vídeos de YouTube</h2><p>Los vídeos se muestran con el modo de privacidad mejorada (youtube-nocookie.com) y <b>solo se cargan si pulsas el botón de reproducir</b>. Hasta entonces, YouTube no recibe ningún dato de tu visita. Al reproducirlos, se aplica la política de privacidad de Google.</p>
 <h2>Tus derechos</h2><p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href="mailto:iaenpracticas@gmail.com">iaenpracticas@gmail.com</a>. Si crees que no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
-<p class="muted">Última actualización: {LEGAL_FECHA}.</p>""")
-    simple("/cookies.html", "cookies.html", "Política de cookies · IA en Prácticas", "Esta web no usa cookies propias. Te explicamos cómo funcionan los vídeos incrustados.", "Política de cookies", """
-<p><b>Esta web no instala cookies propias</b> ni usa herramientas de analítica o publicidad.</p>
+<p class="muted">Última actualización: 15/12/2026.</p>""")
+    simple("/cookies.html", "cookies.html", "Política de cookies · IA en Prácticas", "Qué cookies usa iaenpracticas.com: solo las de Google Analytics, y solo si las aceptas. Cómo cambiar tu elección.", "Política de cookies", f"""
+<p>Una cookie es un pequeño archivo que una web guarda en tu navegador. Esta web <b>no usa cookies propias ni publicidad</b>. Solo usa las cookies de <b>Google Analytics 4</b>, y solo si las aceptas en el aviso que aparece la primera vez.</p>
+<h2 id="preferencias">Tu elección</h2><p>Puedes aceptar o rechazar, y cambiar de opinión cuando quieras con «Preferencias de cookies», al pie de todas las páginas.</p>
+<p><a class="btn btn-s btn-peq pref-cookies" href="#preferencias">Cambiar mis preferencias</a></p>
+<p>Si rechazas, no se carga nada de Google Analytics y no volvemos a preguntarte hasta dentro de 6 meses. Si antes habías aceptado y ahora rechazas, se borran las cookies de Analytics.</p>
+<h2>Cookies de análisis (solo si aceptas)</h2>
+<div class="tabla-cookies"><table><thead><tr><th>Cookie</th><th>Proveedor</th><th>Para qué</th><th>Duración</th></tr></thead><tbody>
+<tr><td><code>_ga</code></td><td>Google Ireland Limited</td><td>Distinguir visitantes de forma anónima para contar visitas</td><td>2 años</td></tr>
+<tr><td><code>_ga_{GA_ID.split("-", 1)[1]}</code></td><td>Google Ireland Limited</td><td>Mantener el estado de la sesión de Google Analytics 4</td><td>2 años</td></tr>
+</tbody></table></div>
+<p><b>Finalidad:</b> medir las visitas de forma agregada para saber qué contenidos se leen y mejorarlos. Las señales de Google y la personalización de anuncios están desactivadas, y los permisos de publicidad del modo de consentimiento de Google quedan siempre denegados.</p>
+<p><b>Base jurídica:</b> tu consentimiento (art. 22.2 LSSI-CE y art. 6.1.a RGPD).</p>
+<p><b>Transferencias internacionales:</b> Google puede tratar los datos en Estados Unidos (Google LLC), con las garantías del Marco de Privacidad de Datos UE-EE. UU. y las cláusulas contractuales tipo. Más información en la política de privacidad de Google (policies.google.com/privacy).</p>
+<h2>Lo que guarda la propia web</h2><p>Para recordar tu elección guardamos en tu navegador (almacenamiento local, no es una cookie) un dato con «aceptar» o «rechazar» y la fecha. Caduca a los 6 meses. No se envía a ningún sitio.</p>
 <h2>Vídeos de YouTube</h2><p>Los vídeos se cargan con el modo de privacidad mejorada (youtube-nocookie.com) y solo cuando pulsas «reproducir». Antes de ese clic, solo ves una imagen alojada en esta web. Al reproducir, YouTube (Google) puede usar almacenamiento local o cookies según su propia política.</p>
 <h2>Fuentes tipográficas</h2><p>Las fuentes se cargan desde Google Fonts, que no instala cookies pero recibe la dirección IP para servir los archivos.</p>
-<h2>Newsletter</h2><p>Al pulsar «Apúntate» sales a beehiiv, que tiene su propia política de cookies.</p>""")
+<h2>Newsletter</h2><p>Al pulsar «Apúntate» sales a beehiiv, que tiene su propia política de cookies.</p>
+<h2>Cómo borrarlas desde el navegador</h2><p>También puedes borrar o bloquear las cookies desde la configuración de tu navegador (Chrome, Firefox, Safari, Edge…), en el apartado de privacidad.</p>
+<p class="muted">Última actualización: 15/12/2026.</p>""")
     escribe("404.html", pagina("/404.html", "Página no encontrada · IA en Prácticas", "Esta página no existe.",
         f'<section class="hero"><div class="cont"><div><span class="etiqueta">ERROR 404</span><h1>Esta página se ha <span class="verde">calado</span></h1><p class="lead">Pasa hasta con la L puesta. Vuelve al inicio y elige un caso.</p><div class="ctas"><a class="btn btn-p" href="/">Ir al inicio</a><a class="btn btn-s" href="/niveles.html">Ver los niveles</a></div></div></div></section>', indexar=False))
 
@@ -309,7 +333,7 @@ def tecnicos():
     if PACK_PUBLICO: urls.append(("/pack/", _PACK.get("fecha") or ultimo))
     if GUIA_PUBLICA: urls.append((_GUIA.RUTA, _GUIA.FECHA))
     if _SEC: urls += _SEC.urls(sys.modules[__name__], ultimo)
-    urls += [("/aviso-legal.html", LEGAL_FECHA), ("/privacidad.html", LEGAL_FECHA), ("/cookies.html", LEGAL_FECHA)]
+    urls += [("/aviso-legal.html", LEGAL_FECHA), ("/privacidad.html", COOKIES_FECHA), ("/cookies.html", COOKIES_FECHA)]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{SITIO}{u}</loc><lastmod>{f}</lastmod></url>\n" for u, f in urls) + "</urlset>\n"
     escribe("sitemap.xml", sm)
