@@ -20,6 +20,14 @@ REL = _j(RAIZ / "produccion" / "relaciones_videos.json")
 COLA = _j(RAIZ / "produccion" / "cortos" / "cola_shorts.json").get("cola", [])
 CORTOS_META = {c["archivo"]: c for c in _j(RAIZ / "produccion" / "cortos" / "cortos.json").get("cortos", [])}
 DUR = _j(WEB / "_build" / "duraciones.json").get("videos", {})
+# Meta descriptions escritas a mano (≤155 caracteres, sin cortar), resumen de la descripción ya publicada en YouTube.
+DESC_SEO = {
+    "gmail": "Conecta Gmail a la IA paso a paso y ponle límites: que lea y resuma, pero que no envíe nada por su cuenta. Tres usos y prompts para copiar.",
+    "calendar": "Conecta Google Calendar a la IA paso a paso: que mire y proponga, pero que no borre. Choques de la semana y más, con prompts para copiar.",
+    "drive": "Conecta Google Drive a la IA paso a paso y con los permisos justos: encuentra documentos y pregunta a varios a la vez. Con prompts para copiar.",
+    "canva": "Conecta Canva a la IA paso a paso: crear sí, editar preguntando. Un cartel desde cero y dos usos más, con prompts listos para copiar.",
+    "monday": "Conecta monday.com a la IA paso a paso: leer y proponer sí; crear o cambiar tareas, preguntando antes. Tres usos y prompts para copiar.",
+}
 SLUG = {"gmail": "gmail", "calendar": "google-calendar", "drive": "google-drive", "canva": "canva", "monday": "monday"}
 GUION = {1: "con01_gmail_guion.md", 2: "con02_calendar_guion.md", 3: "con03_drive_guion.md", 4: "con04_canva_guion.md", 5: "con05_monday_guion.md"}
 
@@ -97,11 +105,21 @@ def corto_html(G, x, caso=None, titulo_caso=True):
     pie = ""
     if caso and titulo_caso:
         pie = f'<p class="muted peq" style="margin:8px 0 0">Caso {caso["n"]} · <a href="/casos/{caso["slug"]}/">{e(caso["titulo"])}</a></p>'
+    elif x.get("conector") and titulo_caso:   # cortos de la serie Conectores: enlazan a la ficha del conector
+        k = next((c for c in CON if c.get("n") == x["conector"]), None)
+        if k: pie = f'<p class="muted peq" style="margin:8px 0 0">Conectores {k["n"]} · <a href="{url_con(k)}">{e(k["nombre"])}</a></p>'
     return (f'<figure class="corto"><div class="video vertical" data-video-id="{e(x["video_id"])}" data-titulo="{e(tit)}">'
             f'<img src="{mini}" width="360" height="640" alt="Fotograma del corto: {e(tit)}" loading="lazy" decoding="async">'
             f'<button type="button" aria-label="Reproducir el corto: {e(tit)}{(" (" + dur + ")") if dur else ""}"><span class="play">{G.ICO["play"]}</span></button>'
             f'<noscript><a href="https://www.youtube.com/shorts/{e(x["video_id"])}" style="position:absolute;inset:0" aria-label="Ver en YouTube"></a></noscript></div>'
             f'<figcaption><b>{e(tit)}</b>{(" · " + dur) if dur else ""}{pie}</figcaption></figure>')
+
+def caja_corto_con(G, c):
+    """Para la ficha de un conector: su(s) corto(s) ya publicado(s)."""
+    xs = [x for x in cortos_publicados() if x.get("conector") == c.get("n")]
+    if not xs: return ""
+    return ('<div class="caja"><h3>Su corto</h3>' + "".join(corto_html(G, x, None, titulo_caso=False) for x in xs)
+            + '<p class="muted peq" style="margin:10px 0 0">Todos los cortos en <a href="/cortos/">Cortos</a>.</p></div>')
 
 def caja_corto(G, c):
     """Para la ficha de caso: su(s) corto(s) ya publicado(s)."""
@@ -170,10 +188,21 @@ def pag_casos(G):
               f'<section id="todos" class="sec-alt"><div class="cont"><div class="cab-sec"><h2>Todos los casos</h2><p class="muted">Treinta casos, mitad trabajo y mitad casa. Los que aún no han salido, apúntalos y te avisamos.</p></div>'
               f'<div class="rejilla">{tarjetas}</div></div></section>{G.CARRETERA}{G.NEWS}')
     G.escribe("casos/index.html", G.pagina("/casos/", "Casos de IA para el día a día · IA en Prácticas",
-              "Todos los casos de IA en Prácticas: tareas reales del trabajo y de casa resueltas con IA paso a paso, con prompt y plantilla gratis. Empieza por 9 casos en 30 minutos.",
+              "Tareas reales del trabajo y de casa resueltas con IA paso a paso, con prompt y plantilla gratis. Empieza por 9 casos en 30 minutos.",
               cuerpo, og_img="/img/recopilatorio-og.jpg", jsonld=ld))
 
 # ---------------- conectores ----------------
+def desc_corta(d, maximo=155):
+    """Meta description sin cortar palabras: frases enteras si caben; si no, hasta la última palabra + «…»."""
+    d = " ".join(d.split())
+    if len(d) <= maximo: return d
+    frases = re.split(r"(?<=[.!?])\s+", d); out = ""
+    for f in frases:
+        if len(out) + len(f) + (1 if out else 0) > maximo: break
+        out = (out + " " + f).strip()
+    if len(out) >= 90: return out
+    return d[:maximo - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
 def pag_conectores(G):
     e = G.e
     cs = publicos()
@@ -193,8 +222,8 @@ def pag_conectores(G):
               f'<li><span>Empieza con permisos de solo lectura; lo que cambie cosas, en «preguntar siempre».</span></li>'
               f'<li><span>La disponibilidad depende de tu plan y de tu país: compruébala en tu cuenta. Las pantallas de los vídeos son simulaciones propias.</span></li></ol></div>'
               f'<div class="rejilla" style="margin-top:28px">{tarj}</div></div></section>{G.CARRETERA}{G.NEWS}')
-    G.escribe("conectores/index.html", G.pagina("/conectores/", "Conectores: la IA con tu correo, agenda y documentos · IA en Prácticas",
-              "Serie Conectores de IA en Prácticas: conecta Gmail, Google Calendar, Google Drive, Canva y monday.com a la IA paso a paso, con límites y prompts listos para copiar.",
+    G.escribe("conectores/index.html", G.pagina("/conectores/", "Conecta la IA a tu correo, agenda y documentos",
+              "Conecta Gmail, Google Calendar, Google Drive, Canva y monday.com a la IA paso a paso, con límites claros y prompts listos para copiar.",
               cuerpo, og_img="/img/con1-og.jpg", jsonld=ld))
     for c in cs: pag_conector(G, c, cs)
 
@@ -235,7 +264,7 @@ def pag_conector(G, c, cs):
 {f'<h2>Límites recomendados</h2><div class="caja"><ul class="limites">{"".join(f"<li>{e(p)}</li>" for p in permisos + seguridad)}</ul></div>' if permisos or seguridad else ''}
 {f'<h2>Prompts para copiar</h2><div class="caja"><ul class="lista-prompts">{lista_p}</ul><p style="margin:12px 0 0"><a class="btn btn-s btn-peq" href="/prompts/conectores/{c["id"]}/">Ver los prompts de {e(nombre)}</a></p></div>' if prompts else ''}
 </div><aside>
-<div class="caja"><h3>Ficha del conector</h3><p>Los pasos, los permisos recomendados y todos los prompts del vídeo en una ficha para tener a mano. Te llega gratis con la newsletter.</p><a class="btn btn-p btn-peq" href="{G.D['newsletter']}" rel="noopener">Quiero la ficha</a></div>
+{caja_corto_con(G, c)}<div class="caja"><h3>Ficha del conector</h3><p>Los pasos, los permisos recomendados y todos los prompts del vídeo en una ficha para tener a mano. Te llega gratis con la newsletter.</p><a class="btn btn-p btn-peq" href="{G.D['newsletter']}" rel="noopener">Quiero la ficha</a></div>
 {caja_recomendacion(G, c)}
 {G.CAJA_GUIA if getattr(G, 'GUIA_PUBLICA', False) else ''}
 <div class="caja"><h3>¿Te ha servido?</h3><p>Cada semana, un caso nuevo en tu correo.</p><a class="btn btn-s btn-peq" href="{G.D['newsletter']}" rel="noopener">Apúntate</a></div>
@@ -248,7 +277,7 @@ def pag_conector(G, c, cs):
           video_obj(G, c["youtube_id"], tit_yt or h1, desc, f"/img/con{n}-og.jpg", dur, SUBIDAS.get(c["youtube_id"]))]
     titulo = f"Conecta {nombre} a la IA, paso a paso · IA en Prácticas"
     if len(titulo) > 60: titulo = f"Conecta {nombre} a la IA, paso a paso"
-    G.escribe(f"conectores/{SLUG.get(c['id'], c['id'])}/index.html", G.pagina(url, titulo, desc[:158], cuerpo, og_img=f"/img/con{n}-og.jpg", jsonld=ld, tipo="article"))
+    G.escribe(f"conectores/{SLUG.get(c['id'], c['id'])}/index.html", G.pagina(url, titulo, DESC_SEO.get(c["id"]) or desc_corta(desc), cuerpo, og_img=f"/img/con{n}-og.jpg", jsonld=ld, tipo="article"))
 
 # ---------------- para generar.py ----------------
 def construir(G):

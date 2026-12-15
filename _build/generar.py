@@ -235,7 +235,7 @@ def pag_caso(c):
     plantilla = re.sub(r"\[([^\]]+)\]", lambda m: f'<span class="hueco">[{e(m.group(1))}]</span>', e(c["plantilla"]))
     faq = c.get("faq", [])
     trans = transcripcion(c)
-    cuerpo = f"""<div class="cont"><nav class="miga" aria-label="Ruta"><ol><li><a href="/">Inicio</a></li><li><a href="/niveles.html#nivel-{c['nivel']}">Nivel {c['nivel']}</a></li><li aria-current="page">Caso {c['n']}</li></ol></nav>
+    cuerpo = f"""<div class="cont"><nav class="miga" aria-label="Ruta"><ol><li><a href="/">Inicio</a></li><li><a href="/casos/">Casos</a></li><li><a href="/niveles.html#nivel-{c['nivel']}">Nivel {c['nivel']}</a></li><li aria-current="page">Caso {c['n']}</li></ol></nav>
 <header class="caso-cab"><div class="chips" style="margin-bottom:12px">{chips(c)}</div><h1>{e(c['titulo'])}</h1><p class="lead muted" style="font-size:1.15rem;max-width:40em">{e(c['descripcion'])}</p></header>
 <div class="dos-col"><div>
 {video(c['youtube_id'], c['miniatura'], c['titulo'], c.get('duracion', ''), principal=True)}
@@ -246,12 +246,12 @@ def pag_caso(c):
 {f'<h2 style="margin-top:36px">Transcripción del vídeo</h2><details class="trans"><summary>Leer la transcripción completa</summary>{trans}</details>' if trans else ''}
 </div><aside>
 <div class="caja"><h3>Tu plantilla</h3><div class="prompt" id="prompt-plantilla">{plantilla}</div><button class="btn btn-s btn-peq copiar" type="button" data-copiar="prompt-plantilla" hidden>Copiar la plantilla</button></div>
-{f'''<div class="caja"><h3>Descargable gratis</h3><p>«{e(c['descargable']['titulo'])}»: la guía con la plantilla, ejemplos y qué revisar antes de enviar.</p><a class="btn btn-p btn-peq" href="/{c['descargable']['pdf']}" download>Descargar PDF</a></div>''' if c.get('descargable') else ''}
+{f'''<div class="caja"><h3>Descargable gratis</h3><p>«{e(c['descargable']['titulo'])}»: {e(c['descargable'].get('texto', 'la guía con la plantilla, ejemplos y qué revisar antes de enviar.'))}</p><a class="btn btn-p btn-peq" href="/{c['descargable']['pdf']}" download>Descargar PDF</a></div>''' if c.get('descargable') else ''}
 {_SEC.caja_corto(sys.modules[__name__], c) if _SEC else ''}{CAJA_GUIA if GUIA_PUBLICA and c['n'] in (3, 9, 10) else ''}<div class="caja"><h3>¿Te ha servido?</h3><p>Cada semana, un caso nuevo en tu correo.</p><a class="btn btn-s btn-peq" href="{D['newsletter']}" rel="noopener">Apúntate</a></div>
 </aside></div>{relacionados(c)}</div>{CARRETERA}{NEWS}"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITIO + "/"},
-              {"@type": "ListItem", "position": 2, "name": "Niveles", "item": SITIO + "/niveles.html"},
+              {"@type": "ListItem", "position": 2, "name": "Casos", "item": SITIO + "/casos/"},
               {"@type": "ListItem", "position": 3, "name": c["titulo"], "item": SITIO + url}]},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]

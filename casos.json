@@ -123,7 +123,12 @@
    ],
    "descripcion": "¿Abres la nevera y no sabes qué cenar? Te enseño a contarle a una IA (en este caso, Claude) lo que tienes, el tiempo y tus manías, para que te proponga varias cenas posibles. Sin tecnicismos.",
    "titulo_seo": "Qué hago de cena con lo que hay en la nevera (con IA)",
-   "desc_seo": "Cuéntale a una IA lo que tienes en la nevera, el tiempo y tus manías, y te propone varias cenas posibles. Caso práctico con plantilla gratis."
+   "desc_seo": "Cuéntale a una IA lo que tienes en la nevera, el tiempo y tus manías, y te propone varias cenas posibles. Caso práctico con plantilla gratis.",
+   "descargable": {
+    "titulo": "Chef de nevera vacía",
+    "pdf": "descargables/chef-de-nevera-vacia.pdf",
+    "texto": "la plantilla para rellenar, el paso a paso, el prompt del vídeo y qué revisar antes de usar la respuesta."
+   }
   },
   {
    "n": 3,
@@ -167,7 +172,12 @@
    ],
    "descripcion": "¿Te han mandado un PDF eterno para mañana? Te enseño a pedirle a una IA (en este caso, Claude) un resumen útil: puntos clave, lo que te afecta, preguntas para la reunión y la página de cada cosa para poder comprobarlo.",
    "titulo_seo": "Resumir un documento largo con IA (para principiantes)",
-   "desc_seo": "Convierte un PDF eterno en un resumen útil: puntos clave, lo que te afecta y preguntas para la reunión, con la página de cada cosa para comprobarlo."
+   "desc_seo": "Convierte un PDF eterno en un resumen útil: puntos clave, lo que te afecta y preguntas para la reunión, con la página de cada cosa para comprobarlo.",
+   "descargable": {
+    "titulo": "Resumen en 5 puntos + 3 preguntas",
+    "pdf": "descargables/resumen-en-5-puntos-3-preguntas.pdf",
+    "texto": "la plantilla para rellenar, el paso a paso, el prompt del vídeo y qué revisar antes de usar la respuesta."
+   }
   },
   {
    "n": 4,
@@ -211,7 +221,12 @@
    ],
    "descripcion": "¿Niños, extraescolares, trabajo y un solo coche? Te enseño a pedirle a una IA (en este caso, Claude) que cuadre la semana en una tabla, marque los choques y proponga soluciones. Sin tecnicismos.",
    "titulo_seo": "Organizar la semana de la familia con IA",
-   "desc_seo": "Niños, extraescolares, trabajo y un solo coche: pide a una IA que cuadre la semana en una tabla, marque los choques y proponga soluciones."
+   "desc_seo": "Niños, extraescolares, trabajo y un solo coche: pide a una IA que cuadre la semana en una tabla, marque los choques y proponga soluciones.",
+   "descargable": {
+    "titulo": "Planificador semanal familiar",
+    "pdf": "descargables/planificador-semanal-familiar.pdf",
+    "texto": "la plantilla para rellenar, el paso a paso, el prompt del vídeo y qué revisar antes de usar la respuesta."
+   }
   },
   {
    "n": 5,
@@ -229,7 +244,11 @@
    "resumen": "Javi (personaje ficticio) trabaja en el almacén de una empresa de embalajes y necesita el viernes libre para la boda de su prima. Lleva media hora con tres líneas: o suena seco o parece una carta al Rey. Le pedimos a una IA (en este caso, Claude) el mismo mensaje en tres tonos (formal, cercano y muy breve para el chat del trabajo), elegimos el que encaja con su jefa y le pedimos un ajuste para que suene menos rígido.",
    "prompt": "Trabajo en el almacén de una empresa de embalajes. Tengo que pedirle a mi jefa, Rosa, el viernes 11 libre para ir a la boda de mi prima en otra ciudad. Nos llevamos bien, pero ella es bastante formal por escrito. Puedo dejar preparados los pedidos del viernes el jueves por la tarde y me quedan días de vacaciones. Escríbeme el mensaje en tres versiones: una formal, una cercana y una muy breve para el chat del trabajo. Máximo 80 palabras cada una.",
    "plantilla": "Trabajo en [dónde trabajas]. Tengo que pedirle a [a quién] [qué pides] para [por qué]. Nos llevamos [cómo es la relación] y por escrito es [cómo escribe esa persona]. A cambio puedo [qué ofreces o dejas resuelto]. Escríbeme el mensaje en tres versiones: una formal, una cercana y una muy breve para [canal: correo, chat…]. Máximo [nº] palabras cada una.",
-   "descargable": "",
+   "descargable": {
+    "titulo": "Un mensaje, tres tonos",
+    "pdf": "descargables/un-mensaje-tres-tonos.pdf",
+    "texto": "la plantilla para rellenar, el paso a paso, el prompt del vídeo y qué revisar antes de usar la respuesta."
+   },
    "fecha": "2026-12-03",
    "youtube_id_privado": "qc7u2APfzQY",
    "pasos": [
@@ -300,7 +319,12 @@
    ],
    "descripcion": "¿Vuelves del súper sin lo importante? Te enseño a pegar tu lista desordenada en una IA (en este caso, Claude) y que te la devuelva ordenada por pasillos, sin repetidos y con casillas para el móvil. Sin tecnicismos.",
    "titulo_seo": "Lista de la compra por pasillos con IA",
-   "desc_seo": "Pega tu lista desordenada en una IA y recíbela ordenada por pasillos, sin repetidos y con casillas para marcar en el móvil. Plantilla gratis."
+   "desc_seo": "Pega tu lista desordenada en una IA y recíbela ordenada por pasillos, sin repetidos y con casillas para marcar en el móvil. Plantilla gratis.",
+   "descargable": {
+    "titulo": "Lista de la compra por pasillos",
+    "pdf": "descargables/lista-de-la-compra-por-pasillos.pdf",
+    "texto": "la plantilla para rellenar, el paso a paso, el prompt del vídeo y qué revisar antes de usar la respuesta."
+   }
   },
   {
    "n": 7,
@@ -344,7 +368,12 @@
    ],
    "descripcion": "¿Te toca organizar una reunión y no quieres que dure dos horas? Te enseño a pedirle a una IA (en este caso, Claude) un orden del día con tiempos, objetivo y responsable por punto, y a dejar que te diga qué sobra. Sin tecnicismos.",
    "titulo_seo": "Orden del día de una reunión con IA",
-   "desc_seo": "Pide a una IA un orden del día con tiempos, objetivo y responsable por punto, y deja que te diga qué sobra para que la reunión no dure dos horas."
+   "desc_seo": "Pide a una IA un orden del día con tiempos, objetivo y responsable por punto, y deja que te diga qué sobra para que la reunión no dure dos horas.",
+   "descargable": {
+    "titulo": "Orden del día de 30 minutos",
+    "pdf": "descargables/orden-del-dia-de-30-minutos.pdf",
+    "texto": "la plantilla para rellenar, el paso a paso, el prompt del vídeo y qué revisar antes de usar la respuesta."
+   }
   },
   {
    "n": 8,
@@ -388,7 +417,12 @@
    ],
    "descripcion": "¿Tienes que dar una mala noticia en el grupo de vecinos? Te enseño a pedirle a una IA (en este caso, Claude) un mensaje claro y diplomático: primero el dato, luego el porqué, qué hacer y hasta cuándo, y las preguntas que van a llegar. Sin tecnicismos.",
    "titulo_seo": "Mensaje al grupo de vecinos con IA, sin liarla",
-   "desc_seo": "Da una mala noticia en el grupo de vecinos con un mensaje claro y diplomático: el dato, el porqué, qué hacer y hasta cuándo. Con plantilla gratis."
+   "desc_seo": "Da una mala noticia en el grupo de vecinos con un mensaje claro y diplomático: el dato, el porqué, qué hacer y hasta cuándo. Con plantilla gratis.",
+   "descargable": {
+    "titulo": "Mensaje vecinal sin incendio",
+    "pdf": "descargables/mensaje-vecinal-sin-incendio.pdf",
+    "texto": "la plantilla para rellenar, el paso a paso, el prompt del vídeo y qué revisar antes de usar la respuesta."
+   }
   },
   {
    "n": 9,
@@ -432,7 +466,12 @@
    ],
    "descripcion": "¿Sales de las reuniones con notas que ni tú entiendes? Te enseño dos caminos: pegar tus notas en una IA (en este caso, Claude) para sacar un acta con tareas, responsables y fechas, o invitar a la IA a la reunión para que tome notas por ti.",
    "titulo_seo": "De notas sueltas a acta con tareas, con IA",
-   "desc_seo": "Convierte tus notas de reunión en un acta con tareas, responsables y fechas, o invita a la IA a la reunión para que tome notas por ti."
+   "desc_seo": "Convierte tus notas de reunión en un acta con tareas, responsables y fechas, o invita a la IA a la reunión para que tome notas por ti.",
+   "descargable": {
+    "titulo": "Acta con tareas",
+    "pdf": "descargables/acta-con-tareas.pdf",
+    "texto": "la plantilla para rellenar, el paso a paso, el prompt del vídeo y qué revisar antes de usar la respuesta."
+   }
   },
   {
    "n": 10,
@@ -476,7 +515,12 @@
    ],
    "descripcion": "¿Te llega la factura de la luz y no entiendes ni la mitad? Te enseño a pedirle a una IA (en este caso, Claude) que te la explique como si fuera la primera vez: qué pagas aunque no consumas, qué depende de ti y por qué ha subido. Y antes de nada, qué datos tapar antes de pegar un documento.",
    "titulo_seo": "Entender la factura de la luz con IA",
-   "desc_seo": "Pide a una IA que te explique la factura de la luz: qué pagas aunque no consumas, qué depende de ti y por qué ha subido. Y qué datos tapar antes."
+   "desc_seo": "Pide a una IA que te explique la factura de la luz: qué pagas aunque no consumas, qué depende de ti y por qué ha subido. Y qué datos tapar antes.",
+   "descargable": {
+    "titulo": "Explícamelo fácil",
+    "pdf": "descargables/explicamelo-facil.pdf",
+    "texto": "la plantilla para rellenar, el paso a paso, el prompt del vídeo y qué revisar antes de usar la respuesta."
+   }
   },
   {
    "n": 11,
