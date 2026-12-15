@@ -81,7 +81,7 @@ def pagina(ruta, titulo, desc, cuerpo, og_img="/img/presentacion-og.jpg", jsonld
 </div></header>
 <main id="contenido">{cuerpo}</main>
 <footer class="pie"><div class="cont">
-<nav aria-label="Legal y enlaces"><a href="/">Inicio</a><a href="/niveles.html">Niveles</a><a href="/sobre.html">Quiénes somos</a><a href="{D['youtube']}" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@iaenpracticas" rel="noopener">TikTok</a><a href="{D['newsletter']}" rel="noopener">Newsletter</a>{'<a href="/datos-que-no-pegar-en-una-ia/">Datos que no pegar en una IA</a>' if GUIA_PUBLICA else ''}<a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav>
+<nav aria-label="Legal y enlaces"><a href="/">Inicio</a><a href="/niveles.html">Niveles</a>{'<a href="/casos/">Casos</a><a href="/conectores/">Conectores</a><a href="/cortos/">Cortos</a>' if _SEC else ''}<a href="/sobre.html">Quiénes somos</a><a href="{D['youtube']}" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@iaenpracticas" rel="noopener">TikTok</a><a href="{D['newsletter']}" rel="noopener">Newsletter</a>{'<a href="/datos-que-no-pegar-en-una-ia/">Datos que no pegar en una IA</a>' if GUIA_PUBLICA else ''}<a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav>
 <p class="aviso">{AVISO} Las personas y empresas de los casos son ficticias; las respuestas de la IA son reales y se muestran en una interfaz propia (recreación).</p>
 <p>© <span class="anio">{date.today().year}</span> IA en Prácticas · IA para principiantes</p>
 </div></footer>
@@ -101,6 +101,10 @@ except ImportError:
 CAJA_GUIA = ('<div class="caja"><h3>Antes de pegar nada</h3><p>Qué datos no conviene pegar nunca en una IA y cómo taparlos en un minuto.</p>'
              '<a class="btn btn-s btn-peq" href="/datos-que-no-pegar-en-una-ia/">Leer la guía</a></div>')
 BIBLIOTECA_PUBLICA = bool(_BIB) and _BIB.get("estado") != "borrador"
+try:
+    import secciones as _SEC   # /casos/, /conectores/, /cortos/ y el corto en cada ficha (regla «todo lo publicado, también en la web»)
+except ImportError:
+    _SEC = None
 PACK_PUBLICO = bool(_PACK) and _PACK.get("estado") != "borrador"
 
 def titulo_seo(c):
@@ -110,8 +114,10 @@ def titulo_seo(c):
 
 def menu(ruta):
     """Enlaces del menú con el activo marcado (aria-current)."""
-    activo = "casos" if ruta.startswith("/casos/") else "prompts" if ruta.startswith("/prompts/") else {"/": "inicio", "/niveles.html": "niveles", "/sobre.html": "sobre"}.get(ruta, "")
-    items = [("inicio", "/", "Inicio"), ("niveles", "/niveles.html", "Niveles"), ("casos", "/#casos", "Casos")]
+    activo = ("casos" if ruta.startswith(("/casos/", "/cortos/")) else "prompts" if ruta.startswith("/prompts/") else "conectores" if ruta.startswith("/conectores/")
+              else {"/": "inicio", "/niveles.html": "niveles", "/sobre.html": "sobre"}.get(ruta, ""))
+    items = [("inicio", "/", "Inicio"), ("niveles", "/niveles.html", "Niveles"), ("casos", "/casos/" if _SEC else "/#casos", "Casos")]
+    if _SEC and _SEC.publicos(): items.append(("conectores", "/conectores/", "Conectores"))
     if BIBLIOTECA_PUBLICA: items.append(("prompts", "/prompts/", "Prompts"))
     items.append(("sobre", "/sobre.html", "Quiénes somos"))
     return "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == activo else ""}>{txt}</a>' for k, h, txt in items)
@@ -181,7 +187,9 @@ def portada():
     niveles = f'<section id="niveles"><div class="cont"><div class="cab-sec"><h2>Elige tu nivel</h2><p class="muted">Treinta casos ordenados de más fácil a menos fácil. Mitad trabajo, mitad casa. ¿Ya te manejas? Sáltate dos o tres y ve a lo gordo.</p></div>{bloque_niveles()}</div></section>'
     proximos = [c for c in D["casos"] if c["estado"] != "publicable"][:7]
     tarjetas = "".join(tarjeta(c) for c in publicables) + "".join(tarjeta(c, "solo-ancho" if i >= 5 else "") for i, c in enumerate(proximos))
-    casos = f'<section id="casos" class="sec-alt"><div class="cont"><div class="cab-sec"><h2>Casos</h2><p class="muted">Cada vídeo, un caso. Corto, al grano y con la plantilla para que lo hagas tú.</p></div><div class="rejilla">{tarjetas}</div></div></section>'
+    ver = ('<p class="ctas-sec" style="margin-top:26px"><a class="btn btn-p btn-peq" href="/casos/">Ver todos los casos</a> <a class="btn btn-s btn-peq" href="/casos/#empieza">9 casos en 30 minutos</a> '
+           '<a class="btn btn-s btn-peq" href="/conectores/">Conectores</a></p>') if _SEC else ""
+    casos = f'<section id="casos" class="sec-alt"><div class="cont"><div class="cab-sec"><h2>Casos</h2><p class="muted">Cada vídeo, un caso. Corto, al grano y con la plantilla para que lo hagas tú.</p></div><div class="rejilla">{tarjetas}</div>{ver}</div></section>'
     como = f"""<section><div class="cont"><div class="cab-sec"><h2>Cómo son los vídeos</h2></div><div class="puntos">
 <div class="punto">{ICO['caso']}<h3>Un caso, menos de 10 minutos</h3><p>Una tarea de verdad, de principio a fin. Sin teoría que no vayas a usar.</p></div>
 <div class="punto">{ICO['real']}<h3>Personajes inventados, respuesta real</h3><p>Marta y su empresa de tornillos no existen. Lo que contesta la IA, sí: se genera de verdad y no se maquilla.</p></div>
@@ -235,7 +243,7 @@ def pag_caso(c):
 </div><aside>
 <div class="caja"><h3>Tu plantilla</h3><div class="prompt" id="prompt-plantilla">{plantilla}</div><button class="btn btn-s btn-peq copiar" type="button" data-copiar="prompt-plantilla" hidden>Copiar la plantilla</button></div>
 {f'''<div class="caja"><h3>Descargable gratis</h3><p>«{e(c['descargable']['titulo'])}»: la guía con la plantilla, ejemplos y qué revisar antes de enviar.</p><a class="btn btn-p btn-peq" href="/{c['descargable']['pdf']}" download>Descargar PDF</a></div>''' if c.get('descargable') else ''}
-{CAJA_GUIA if GUIA_PUBLICA and c['n'] in (3, 9, 10) else ''}<div class="caja"><h3>¿Te ha servido?</h3><p>Cada semana, un caso nuevo en tu correo.</p><a class="btn btn-s btn-peq" href="{D['newsletter']}" rel="noopener">Apúntate</a></div>
+{_SEC.caja_corto(sys.modules[__name__], c) if _SEC else ''}{CAJA_GUIA if GUIA_PUBLICA and c['n'] in (3, 9, 10) else ''}<div class="caja"><h3>¿Te ha servido?</h3><p>Cada semana, un caso nuevo en tu correo.</p><a class="btn btn-s btn-peq" href="{D['newsletter']}" rel="noopener">Apúntate</a></div>
 </aside></div>{relacionados(c)}</div>{CARRETERA}{NEWS}"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITIO + "/"},
@@ -300,6 +308,7 @@ def tecnicos():
         urls += [(u, fb) for u in ["/prompts/", "/prompts/casa/", "/prompts/trabajo/", "/prompts/conectores/"] + [f"/prompts/conectores/{c['id']}/" for c in _BIB["conectores"]] + [f"/prompts/{p['slug']}/" for p in _BIB["prompts"]]]
     if PACK_PUBLICO: urls.append(("/pack/", _PACK.get("fecha") or ultimo))
     if GUIA_PUBLICA: urls.append((_GUIA.RUTA, _GUIA.FECHA))
+    if _SEC: urls += _SEC.urls(sys.modules[__name__], ultimo)
     urls += [("/aviso-legal.html", LEGAL_FECHA), ("/privacidad.html", LEGAL_FECHA), ("/cookies.html", LEGAL_FECHA)]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{SITIO}{u}</loc><lastmod>{f}</lastmod></url>\n" for u, f in urls) + "</urlset>\n"
@@ -311,6 +320,7 @@ def tecnicos():
 if __name__ == "__main__":
     portada(); simples()
     for c in publicables: pag_caso(c)
-    if _GUIA: _GUIA.construir(sys.modules[__name__])   # guía «datos que no pegar» (en sitemap y pie solo si es publicable)
+    if _GUIA: _GUIA.construir(sys.modules[__name__])
+    if _SEC: _SEC.construir(sys.modules[__name__])   # guía «datos que no pegar» (en sitemap y pie solo si es publicable)
     tecnicos()
     print("web generada:", len(publicables), "caso(s) publicable(s) ·", sum(1 for _ in WEB.rglob("*.html")), "páginas HTML")

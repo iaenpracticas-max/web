@@ -79,7 +79,7 @@ def caja_video(p):
     con = CON[p["conector"]]
     if con.get("video_publico") and con.get("youtube_id"):
         return (f'<div class="caja"><h3>Lo ves en el vídeo</h3><p>Serie Conectores {con["n"]} · {e(con["nombre"])}: «{e(con["titulo"])}».</p>'
-                f'<a class="btn btn-p btn-peq" href="https://www.youtube.com/watch?v={e(con["youtube_id"])}" rel="noopener">Ver en YouTube</a></div>')
+                f'<a class="btn btn-p btn-peq" href="/conectores/{ {"calendar": "google-calendar", "drive": "google-drive"}.get(con["id"], con["id"]) }/">Ver la ficha del conector</a></div>')
     return f'<div class="caja"><h3>Lo ves en el vídeo</h3><p>Serie Conectores {con["n"]} · {e(con["nombre"])}: «{e(con["titulo"])}». <b>Muy pronto</b> en el canal.</p></div>'
 
 def video_caso(p):

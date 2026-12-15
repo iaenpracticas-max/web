@@ -130,7 +130,7 @@ summary{cursor:pointer;font-weight:600}
 .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
 .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .cab a:focus-visible,.cab button:focus-visible{outline-color:var(--amarillo)}
-@media (max-width:859px){
+@media (max-width:1079px){
  .cab .cont{flex-wrap:wrap}
  .nav{flex-wrap:wrap;gap:4px;padding-bottom:10px;width:100%}
  .js .menu-btn{display:flex}
@@ -139,7 +139,7 @@ summary{cursor:pointer;font-weight:600}
  .js .nav a:not(.btn){padding:11px 12px;font-size:1.05rem}
  .js .nav .btn{margin:8px 0 0;justify-content:center}
 }
-@media (min-width:860px){.cab .cont{min-height:72px}}
+@media (min-width:1080px){.cab .cont{min-height:72px}}
 /* sello de placa L en las cabeceras de sección */
 .cab-sec h2::before,.cab-sec h1::before{content:"";display:inline-block;width:1.15em;height:.9em;margin-right:.35em;vertical-align:-.08em;background:url(/img/logo.svg) no-repeat left center/contain}
 /* separador: tramo de carretera (asfalto, arcenes blancos, línea discontinua amarilla) */
@@ -233,3 +233,26 @@ summary{cursor:pointer;font-weight:600}
 .relacionados{padding:40px 0 48px}.relacionados h2{margin-bottom:18px}
 /* vídeo del caso dentro de la ficha de prompt: botón centrado (la esquina tapa el remate de la miniatura v3) */
 .video-prompt .video button{place-items:center}
+/* ===== Casos, Conectores y Cortos (15/12/2026) ===== */
+.ctas-sec{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.recop{padding:36px 0 56px}
+.recop-caja{background:var(--card);border:3px solid var(--tinta);border-radius:22px;padding:clamp(16px,3vw,32px);box-shadow:var(--sombra)}
+.recop-caja h2{margin-top:6px}
+.capitulos{list-style:none;padding:0;margin:14px 0 0;columns:1;font-size:.95rem}
+@media (min-width:1300px){.capitulos{columns:2;column-gap:28px}}
+.capitulos li{break-inside:avoid;padding:5px 0;border-bottom:1px solid var(--bd);display:flex;gap:10px;align-items:baseline}
+.cap-t{flex:none;font:800 .85rem var(--f-tit);background:var(--amarillo);color:var(--tinta);border:2px solid var(--tinta);border-radius:6px;padding:0 6px;text-decoration:none}
+.limites{margin:0;padding-left:1.2em}.limites li{margin:6px 0}
+.lista-prompts{list-style:none;margin:0;padding:0}.lista-prompts li{padding:8px 0;border-bottom:1px solid var(--bd)}.lista-prompts li:last-child{border-bottom:0}
+.lista-prompts a{font-weight:600}
+.video.vertical{aspect-ratio:9/16;max-width:360px;margin-inline:auto;box-shadow:6px 6px 0 var(--tinta)}
+.video.vertical .play{width:60px;height:60px}.video.vertical .play svg{width:24px;margin-left:4px}
+.rejilla-cortos{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:760px){.rejilla-cortos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.rejilla-cortos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1600px){.rejilla-cortos{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.corto{margin:0}.corto figcaption{margin-top:10px;font-size:.92rem;line-height:1.4}
+@media (max-width:479px){.rejilla-cortos{gap:14px}.corto figcaption{font-size:.85rem}.video.vertical .play{width:46px;height:46px}}
+aside .corto .video.vertical{max-width:240px}
+.miga+.cab-sec{margin-top:14px}
+.recop .duo{align-items:start}
