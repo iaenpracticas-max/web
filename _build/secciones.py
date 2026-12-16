@@ -28,9 +28,10 @@ DESC_SEO = {
     "canva": "Conecta Canva a la IA paso a paso: crear sí, editar preguntando. Un cartel desde cero y dos usos más, con prompts listos para copiar.",
     "monday": "Conecta monday.com a la IA paso a paso: leer y proponer sí; crear o cambiar tareas, preguntando antes. Tres usos y prompts para copiar.",
     "microsoft-365": "Conecta Microsoft 365 a la IA paso a paso: Outlook, Teams y OneDrive a la vez. Leer sí; enviar o crear, preguntando. Prompts para copiar.",
+    "slack": "Conecta Slack a la IA paso a paso: decisiones de un canal, hilos resumidos y avisos. Leer sí; enviar, preguntando. Prompts para copiar.",
 }
-SLUG = {"gmail": "gmail", "calendar": "google-calendar", "drive": "google-drive", "canva": "canva", "monday": "monday", "microsoft-365": "microsoft-365"}
-GUION = {1: "con01_gmail_guion.md", 2: "con02_calendar_guion.md", 3: "con03_drive_guion.md", 4: "con04_canva_guion.md", 5: "con05_monday_guion.md", 6: "con06_microsoft365_guion.md"}
+SLUG = {"gmail": "gmail", "calendar": "google-calendar", "drive": "google-drive", "canva": "canva", "monday": "monday", "microsoft-365": "microsoft-365", "slack": "slack"}
+GUION = {1: "con01_gmail_guion.md", 2: "con02_calendar_guion.md", 3: "con03_drive_guion.md", 4: "con04_canva_guion.md", 5: "con05_monday_guion.md", 6: "con06_microsoft365_guion.md", 8: "con08_slack_guion.md"}
 
 def _subidas():
     f = RAIZ / "produccion" / "subidas.csv"
@@ -218,14 +219,14 @@ def pag_conectores(G):
     ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": "Serie Conectores · IA en Prácticas", "itemListElement": [
         {"@type": "ListItem", "position": k + 1, "url": G.SITIO + url_con(c), "name": f"Conector {c['nombre']}"} for k, c in enumerate(cs)]}]
     cuerpo = (f'<section><div class="cont"><nav class="miga" aria-label="Ruta"><ol><li><a href="/">Inicio</a></li><li aria-current="page">Conectores</li></ol></nav>'
-              f'<div class="cab-sec"><h1>Conectores</h1><p class="lead muted">Conecta la IA a las aplicaciones que ya usas (el correo, la agenda, tus documentos, tus diseños, tus tableros) '
+              f'<div class="cab-sec"><h1>Conectores</h1><p class="lead muted">Conecta la IA a las aplicaciones que ya usas (el correo, la agenda, tus documentos, tus diseños, tus tableros, el chat del equipo) '
               f'para que trabaje con tus cosas y no con lo que le pegas. Paso a paso, con límites desde el primer día y con la L puesta.</p></div>'
               f'<div class="caja"><h3>Antes de conectar nada</h3><ol class="pasos"><li><span>Conecta solo cuentas tuyas y solo lo que vayas a usar.</span></li>'
               f'<li><span>Empieza con permisos de solo lectura; lo que cambie cosas, en «preguntar siempre».</span></li>'
               f'<li><span>La disponibilidad depende de tu plan y de tu país: compruébala en tu cuenta. Las pantallas de los vídeos son simulaciones propias.</span></li></ol></div>'
               f'<div class="rejilla" style="margin-top:28px">{tarj}</div></div></section>{G.CARRETERA}{G.NEWS}')
     G.escribe("conectores/index.html", G.pagina("/conectores/", "Conecta la IA a tu correo, agenda y documentos",
-              "Conecta Gmail, Google Calendar, Google Drive, Canva, monday.com y Microsoft 365 a la IA paso a paso, con límites claros y prompts listos para copiar.",
+              "Conecta Gmail, Google Calendar, Drive, Canva, monday.com, Microsoft 365 y Slack a la IA paso a paso, con límites claros y prompts listos para copiar.",
               cuerpo, og_img="/img/con1-og.jpg", jsonld=ld))
     for c in cs: pag_conector(G, c, cs)
 

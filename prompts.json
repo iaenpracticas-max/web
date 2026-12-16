@@ -60,6 +60,15 @@
    "youtube_id": "6SkBpshZqOQ",
    "video_publico": true,
    "afiliado": null
+  },
+  {
+   "id": "slack",
+   "n": 8,
+   "nombre": "Slack",
+   "titulo": "Doscientos mensajes y ni una decisión a mano",
+   "youtube_id": "ZsXQcUvtzXs",
+   "video_publico": true,
+   "afiliado": null
   }
  ],
  "prompts": [
@@ -713,6 +722,74 @@
    "ejemplo": "Busca en OneDrive la hoja de plazos del IVA, mira en el correo qué clientes no me han mandado las facturas y prepárame un recordatorio para cada uno. No envíes nada.",
    "consejos": [
     "«No envíes nada» es la frase que manda: los textos los repasas y los envías tú."
+   ],
+   "nota": "",
+   "estado": "borrador"
+  },
+  {
+   "n": 45,
+   "slug": "decisiones-de-un-canal-de-slack",
+   "titulo": "Prompt para sacar las decisiones de un canal de Slack (conector Slack)",
+   "ambito": "trabajo",
+   "caso": null,
+   "conector": "slack",
+   "tipo": "básico",
+   "para": "Para saber qué se ha decidido esta semana sin leer cientos de mensajes.",
+   "plantilla": "¿Qué se ha decidido esta semana en el canal [nombre]? Solo las decisiones, con quién y cuándo.",
+   "ejemplo": "¿Qué se ha decidido esta semana en el canal de pedidos? Solo las decisiones, con quién y cuándo.",
+   "consejos": [
+    "Pide «con quién y cuándo»: así puedes ir al mensaje y comprobarlo."
+   ],
+   "nota": "",
+   "estado": "borrador"
+  },
+  {
+   "n": 46,
+   "slug": "resumir-un-hilo-de-slack",
+   "titulo": "Prompt para resumir un hilo de Slack y ver qué falta para cerrarlo (conector Slack)",
+   "ambito": "trabajo",
+   "caso": null,
+   "conector": "slack",
+   "tipo": "intermedio",
+   "para": "Para ponerte al día de un hilo largo y saber qué queda pendiente.",
+   "plantilla": "Resúmeme el hilo de [tema] y dime qué falta para cerrarlo.",
+   "ejemplo": "Resúmeme el hilo de la devolución de la señora Vidal y dime qué falta para cerrarlo.",
+   "consejos": [
+    "Si te propone un mensaje para el hilo, revísalo tú: no lo publiques sin leerlo."
+   ],
+   "nota": "",
+   "estado": "borrador"
+  },
+  {
+   "n": 47,
+   "slug": "preguntas-sin-responder-en-slack",
+   "titulo": "Prompt para encontrar lo que te han preguntado en Slack y sigue sin respuesta (conector Slack)",
+   "ambito": "trabajo",
+   "caso": null,
+   "conector": "slack",
+   "tipo": "intermedio",
+   "para": "Para que no se te quede ninguna pregunta del equipo sin contestar.",
+   "plantilla": "¿Qué me han preguntado a mí esta semana en [canales] que siga sin respuesta? Ordénalo por urgencia.",
+   "ejemplo": "¿Qué me han preguntado a mí esta semana en los canales de pedidos y del almacén que siga sin respuesta? Ordénalo por urgencia.",
+   "consejos": [
+    "Solo ve los canales en los que tú estás: lo que no puedas ver tú, tampoco lo verá la IA."
+   ],
+   "nota": "",
+   "estado": "borrador"
+  },
+  {
+   "n": 48,
+   "slug": "aviso-en-slack-desde-el-correo",
+   "titulo": "Prompt para redactar un aviso en Slack a partir del correo (conectores Gmail y Slack)",
+   "ambito": "trabajo",
+   "caso": null,
+   "conector": "slack",
+   "tipo": "combo",
+   "para": "Para avisar al equipo de lo que cuentan los correos sin copiar y pegar, y sin enviar nada sin revisar.",
+   "plantilla": "Lee los correos de [proveedores / clientes] de [hoy] y redáctame un aviso para el canal [nombre] con [lo que llega tarde]. No lo envíes hasta que te diga que sí.",
+   "ejemplo": "Lee los correos de proveedores de hoy y redáctame un aviso para el canal del almacén con lo que llega tarde. No lo envíes hasta que te diga que sí.",
+   "consejos": [
+    "El mensaje sale con tu nombre: léelo entero antes de decir que sí, sobre todo las fechas y los compromisos."
    ],
    "nota": "",
    "estado": "borrador"
