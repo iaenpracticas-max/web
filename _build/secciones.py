@@ -28,10 +28,11 @@ DESC_SEO = {
     "canva": "Conecta Canva a la IA paso a paso: crear sí, editar preguntando. Un cartel desde cero y dos usos más, con prompts listos para copiar.",
     "monday": "Conecta monday.com a la IA paso a paso: leer y proponer sí; crear o cambiar tareas, preguntando antes. Tres usos y prompts para copiar.",
     "microsoft-365": "Conecta Microsoft 365 a la IA paso a paso: Outlook, Teams y OneDrive a la vez. Leer sí; enviar o crear, preguntando. Prompts para copiar.",
+    "notion": "Conecta Notion a la IA paso a paso: pregunta a tu wiki y a tus tablas. Leer sí; crear o editar páginas, preguntando. Prompts para copiar.",
     "slack": "Conecta Slack a la IA paso a paso: decisiones de un canal, hilos resumidos y avisos. Leer sí; enviar, preguntando. Prompts para copiar.",
 }
-SLUG = {"gmail": "gmail", "calendar": "google-calendar", "drive": "google-drive", "canva": "canva", "monday": "monday", "microsoft-365": "microsoft-365", "slack": "slack"}
-GUION = {1: "con01_gmail_guion.md", 2: "con02_calendar_guion.md", 3: "con03_drive_guion.md", 4: "con04_canva_guion.md", 5: "con05_monday_guion.md", 6: "con06_microsoft365_guion.md", 8: "con08_slack_guion.md"}
+SLUG = {"gmail": "gmail", "calendar": "google-calendar", "drive": "google-drive", "canva": "canva", "monday": "monday", "microsoft-365": "microsoft-365", "notion": "notion", "slack": "slack"}
+GUION = {1: "con01_gmail_guion.md", 2: "con02_calendar_guion.md", 3: "con03_drive_guion.md", 4: "con04_canva_guion.md", 5: "con05_monday_guion.md", 6: "con06_microsoft365_guion.md", 7: "con07_notion_guion.md", 8: "con08_slack_guion.md"}
 
 def _subidas():
     f = RAIZ / "produccion" / "subidas.csv"
@@ -226,7 +227,7 @@ def pag_conectores(G):
               f'<li><span>La disponibilidad depende de tu plan y de tu país: compruébala en tu cuenta. Las pantallas de los vídeos son simulaciones propias.</span></li></ol></div>'
               f'<div class="rejilla" style="margin-top:28px">{tarj}</div></div></section>{G.CARRETERA}{G.NEWS}')
     G.escribe("conectores/index.html", G.pagina("/conectores/", "Conecta la IA a tu correo, agenda y documentos",
-              "Conecta Gmail, Google Calendar, Drive, Canva, monday.com, Microsoft 365 y Slack a la IA paso a paso, con límites claros y prompts listos para copiar.",
+              "Conecta Gmail, Google Calendar, Drive, Canva, monday.com, Microsoft 365, Notion y Slack a la IA paso a paso, con límites claros y prompts listos para copiar.",
               cuerpo, og_img="/img/con1-og.jpg", jsonld=ld))
     for c in cs: pag_conector(G, c, cs)
 
@@ -241,7 +242,7 @@ def pag_conector(G, c, cs):
     permisos = [may(p.strip()) for p in (f.get("Permisos recomendados para empezar") or f.get("Permisos recomendados") or "").split("·") if p.strip()]
     seguridad = [may(p.strip()) for p in (f.get("Seguridad") or "").split("·") if p.strip()]
     prompts = [p for p in B.get("prompts", []) if p.get("conector") == c["id"]]
-    lista_p = "".join(f'<li><a href="/prompts/{p["slug"]}/">{e(re.sub(r"^Prompt para ", "", p["titulo"]).rstrip(")").split(" (conector")[0].capitalize())}</a>'
+    lista_p = "".join(f'<li><a href="/prompts/{p["slug"]}/">{e((lambda s: s[:1].upper() + s[1:])(re.sub(r"^Prompt para ", "", p["titulo"]).rstrip(")").split(" (conector")[0]))}</a>'
                       f'<span class="muted"> · {e(p.get("para", ""))}</span></li>' for p in prompts)
     # relaciones: requisitos previos (relaciones_videos.json) y el siguiente de la serie
     rel = next((x for x in REL.get("propuestas", []) + REL.get("conectores", []) if x.get("youtube_id") == c["youtube_id"]), {})

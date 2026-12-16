@@ -62,6 +62,15 @@
    "afiliado": null
   },
   {
+   "id": "notion",
+   "n": 7,
+   "nombre": "Notion",
+   "titulo": "La wiki que por fin alguien lee",
+   "youtube_id": "NXyQbiyS9Co",
+   "video_publico": true,
+   "afiliado": null
+  },
+  {
    "id": "slack",
    "n": 8,
    "nombre": "Slack",
@@ -722,6 +731,74 @@
    "ejemplo": "Busca en OneDrive la hoja de plazos del IVA, mira en el correo qué clientes no me han mandado las facturas y prepárame un recordatorio para cada uno. No envíes nada.",
    "consejos": [
     "«No envíes nada» es la frase que manda: los textos los repasas y los envías tú."
+   ],
+   "nota": "",
+   "estado": "borrador"
+  },
+  {
+   "n": 41,
+   "slug": "preguntar-a-la-wiki-de-notion",
+   "titulo": "Prompt para preguntar a tu wiki de Notion (conector Notion)",
+   "ambito": "trabajo",
+   "caso": null,
+   "conector": "notion",
+   "tipo": "básico",
+   "para": "Para encontrar el procedimiento bueno sin abrir veinte páginas (y sin seguir el antiguo).",
+   "plantilla": "¿Qué dice nuestra wiki sobre [tema]? Dime en qué página lo pone y si hay otra antigua que diga lo contrario.",
+   "ejemplo": "¿Qué dice nuestra wiki sobre qué hacer si a un cliente le cancelan el vuelo?",
+   "consejos": [
+    "Pide siempre la página de donde sale: así compruebas que no te ha mezclado una versión archivada."
+   ],
+   "nota": "",
+   "estado": "borrador"
+  },
+  {
+   "n": 42,
+   "slug": "que-falta-en-la-base-de-datos-de-notion",
+   "titulo": "Prompt para ver qué falta en una base de datos de Notion, por responsable (conector Notion)",
+   "ambito": "trabajo",
+   "caso": null,
+   "conector": "notion",
+   "tipo": "intermedio",
+   "para": "Para saber qué está a medias esta semana sin montar filtros.",
+   "plantilla": "¿Qué [viajes / proyectos / pedidos] [salen / vencen] [la semana que viene] y qué les falta? Hazme una lista por responsable.",
+   "ejemplo": "¿Qué viajes salen la semana que viene y qué les falta? Hazme una lista por responsable.",
+   "consejos": [
+    "Di qué columnas importan («seguro», «documentación») si tu tabla tiene muchas."
+   ],
+   "nota": "",
+   "estado": "borrador"
+  },
+  {
+   "n": 43,
+   "slug": "tareas-desde-notas-de-reunion-en-notion",
+   "titulo": "Prompt para proponer tareas a partir de unas notas de reunión en Notion (conector Notion)",
+   "ambito": "trabajo",
+   "caso": null,
+   "conector": "notion",
+   "tipo": "intermedio",
+   "para": "Para que las notas de la reunión acaben en tareas con dueño y fecha.",
+   "plantilla": "Con las notas de la reunión [nombre], propónme una página de tareas con responsable y fecha. No la crees hasta que te diga que sí.",
+   "ejemplo": "Con las notas de la reunión de equipo del lunes, propónme una página de tareas con responsable y fecha. No la crees hasta que te diga que sí.",
+   "consejos": [
+    "«No la crees hasta que te diga que sí» deja la última palabra en tus manos."
+   ],
+   "nota": "",
+   "estado": "borrador"
+  },
+  {
+   "n": 44,
+   "slug": "cambios-en-notion-desde-el-correo",
+   "titulo": "Prompt para proponer cambios en Notion a partir del correo (conectores Gmail y Notion)",
+   "ambito": "trabajo",
+   "caso": null,
+   "conector": "notion",
+   "tipo": "combo",
+   "para": "Para que los cambios que piden los clientes por correo lleguen a la tabla sin copiar y pegar, y sin que se cambie nada sin revisar.",
+   "plantilla": "Lee los correos de [clientes] de [esta semana] y propónme los cambios en la base de datos [nombre] de Notion. No cambies nada hasta que te diga que sí.",
+   "ejemplo": "Lee los correos de clientes de esta semana y propónme los cambios en la base de datos de viajes de Notion. No cambies nada hasta que te diga que sí.",
+   "consejos": [
+    "Revisa lo que la IA no puede saber (si una póliza cubre las fechas, si queda plaza): te lo suele señalar, pero decides tú."
    ],
    "nota": "",
    "estado": "borrador"
