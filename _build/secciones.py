@@ -27,9 +27,10 @@ DESC_SEO = {
     "drive": "Conecta Google Drive a la IA paso a paso y con los permisos justos: encuentra documentos y pregunta a varios a la vez. Con prompts para copiar.",
     "canva": "Conecta Canva a la IA paso a paso: crear sí, editar preguntando. Un cartel desde cero y dos usos más, con prompts listos para copiar.",
     "monday": "Conecta monday.com a la IA paso a paso: leer y proponer sí; crear o cambiar tareas, preguntando antes. Tres usos y prompts para copiar.",
+    "microsoft-365": "Conecta Microsoft 365 a la IA paso a paso: Outlook, Teams y OneDrive a la vez. Leer sí; enviar o crear, preguntando. Prompts para copiar.",
 }
-SLUG = {"gmail": "gmail", "calendar": "google-calendar", "drive": "google-drive", "canva": "canva", "monday": "monday"}
-GUION = {1: "con01_gmail_guion.md", 2: "con02_calendar_guion.md", 3: "con03_drive_guion.md", 4: "con04_canva_guion.md", 5: "con05_monday_guion.md"}
+SLUG = {"gmail": "gmail", "calendar": "google-calendar", "drive": "google-drive", "canva": "canva", "monday": "monday", "microsoft-365": "microsoft-365"}
+GUION = {1: "con01_gmail_guion.md", 2: "con02_calendar_guion.md", 3: "con03_drive_guion.md", 4: "con04_canva_guion.md", 5: "con05_monday_guion.md", 6: "con06_microsoft365_guion.md"}
 
 def _subidas():
     f = RAIZ / "produccion" / "subidas.csv"
@@ -224,7 +225,7 @@ def pag_conectores(G):
               f'<li><span>La disponibilidad depende de tu plan y de tu país: compruébala en tu cuenta. Las pantallas de los vídeos son simulaciones propias.</span></li></ol></div>'
               f'<div class="rejilla" style="margin-top:28px">{tarj}</div></div></section>{G.CARRETERA}{G.NEWS}')
     G.escribe("conectores/index.html", G.pagina("/conectores/", "Conecta la IA a tu correo, agenda y documentos",
-              "Conecta Gmail, Google Calendar, Google Drive, Canva y monday.com a la IA paso a paso, con límites claros y prompts listos para copiar.",
+              "Conecta Gmail, Google Calendar, Google Drive, Canva, monday.com y Microsoft 365 a la IA paso a paso, con límites claros y prompts listos para copiar.",
               cuerpo, og_img="/img/con1-og.jpg", jsonld=ld))
     for c in cs: pag_conector(G, c, cs)
 

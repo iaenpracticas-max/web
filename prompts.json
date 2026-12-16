@@ -51,6 +51,15 @@
     "texto": "El conector trabaja con tu cuenta de monday.com y con los tableros que ya puedes ver. Si tu equipo todavía no tiene cuenta, puedes verla desde aquí.",
     "boton": "Ver monday.com"
    }
+  },
+  {
+   "id": "microsoft-365",
+   "n": 6,
+   "nombre": "Microsoft 365",
+   "titulo": "La reunión, preparada sin abrir tres programas",
+   "youtube_id": "6SkBpshZqOQ",
+   "video_publico": true,
+   "afiliado": null
   }
  ],
  "prompts": [
@@ -636,6 +645,74 @@
    "ejemplo": "Lee los correos de clientes de esta semana y propónme tareas nuevas para el tablero, con responsable y fecha. No crees nada hasta que te diga que sí.",
    "consejos": [
     "La frase «no crees nada hasta que te diga que sí» es la que manda: tú confirmas."
+   ],
+   "nota": "",
+   "estado": "borrador"
+  },
+  {
+   "n": 37,
+   "slug": "decisiones-del-chat-de-teams",
+   "titulo": "Prompt para sacar las decisiones de un chat de Teams (conector Microsoft 365)",
+   "ambito": "trabajo",
+   "caso": null,
+   "conector": "microsoft-365",
+   "tipo": "básico",
+   "para": "Para no tener que leerte 140 mensajes para saber qué se decidió.",
+   "plantilla": "¿Qué se decidió [ayer] en el chat [nombre del chat] sobre [tema]? Dame las decisiones en [3] líneas y quién se encarga de cada una.",
+   "ejemplo": "¿Qué se decidió ayer en el chat del equipo sobre las vacaciones de Navidad?",
+   "consejos": [
+    "Solo lee los chats y canales donde participas, y solo con la cuenta del trabajo."
+   ],
+   "nota": "",
+   "estado": "borrador"
+  },
+  {
+   "n": 38,
+   "slug": "preparar-una-reunion-con-outlook",
+   "titulo": "Prompt para preparar una reunión con el correo y el calendario (conector Microsoft 365)",
+   "ambito": "trabajo",
+   "caso": null,
+   "conector": "microsoft-365",
+   "tipo": "intermedio",
+   "para": "Para llegar a la reunión sabiendo quién viene, qué pidieron y qué quedó pendiente.",
+   "plantilla": "Prepárame la reunión de las [hora] con [cliente]: quién viene, qué nos pidieron por correo y qué quedó pendiente.",
+   "ejemplo": "Prepárame la reunión de las diez con Talleres Ribera: quién viene, qué nos pidieron por correo y qué quedó pendiente.",
+   "consejos": [
+    "Si te propone contestar o cambiar la cita, que te pregunte antes: revisa destinatarios y fechas."
+   ],
+   "nota": "",
+   "estado": "borrador"
+  },
+  {
+   "n": 39,
+   "slug": "buscar-un-documento-en-onedrive",
+   "titulo": "Prompt para encontrar un dato en tus archivos de OneDrive (conector Microsoft 365)",
+   "ambito": "trabajo",
+   "caso": null,
+   "conector": "microsoft-365",
+   "tipo": "básico",
+   "para": "Para encontrar el dato sin abrir veinte archivos, y saber de dónde sale.",
+   "plantilla": "Busca en mi OneDrive el documento [nombre] y dime [lo que necesitas]. Dime en qué archivo y apartado lo pone.",
+   "ejemplo": "Busca en mi OneDrive la hoja de plazos del IVA y dime qué clientes tienen las facturas pendientes.",
+   "consejos": [
+    "Pídele siempre el archivo y el apartado: así lo compruebas en un momento."
+   ],
+   "nota": "",
+   "estado": "borrador"
+  },
+  {
+   "n": 40,
+   "slug": "recordatorios-desde-onedrive-y-outlook",
+   "titulo": "Prompt para preparar recordatorios cruzando OneDrive y el correo (conector Microsoft 365)",
+   "ambito": "trabajo",
+   "caso": null,
+   "conector": "microsoft-365",
+   "tipo": "combo",
+   "para": "Para recordar a cada cliente lo que falta, sin parecer pesada, y sin que salga nada sin revisar.",
+   "plantilla": "Busca en OneDrive [la hoja de plazos], mira en el correo qué [clientes] no me han mandado [las facturas] y prepárame un recordatorio para cada uno. No envíes nada.",
+   "ejemplo": "Busca en OneDrive la hoja de plazos del IVA, mira en el correo qué clientes no me han mandado las facturas y prepárame un recordatorio para cada uno. No envíes nada.",
+   "consejos": [
+    "«No envíes nada» es la frase que manda: los textos los repasas y los envías tú."
    ],
    "nota": "",
    "estado": "borrador"
